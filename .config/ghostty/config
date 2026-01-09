@@ -1,4 +1,7 @@
-font-family = "JetBrains Mono"
+
+font-family = "JetBrainsMono Nerd Font"
+font-style = Regular
+font-size = 9
 
 background = 15171d
 foreground = c6cad7
