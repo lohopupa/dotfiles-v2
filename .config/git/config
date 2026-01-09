@@ -40,7 +40,13 @@
 [pull]
 	rebase = false
 
-
+[diff]
+  algorithm = histogram
+  colorMoved = plain
+  mnemonicPrefix = true
+[rerere]
+	enabled = true
+	autoupdate = true
 [url "git@gitlab.aic:"]
     insteadOf = "aic:"
 

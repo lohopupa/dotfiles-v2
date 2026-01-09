@@ -12,9 +12,13 @@
     "memory",
     "cpu",
     "custom/gpu",
-    "disk"
+    "disk",
+    "tray"
   ],
-
+  "tray": {
+    "icon-size": 12,
+    "spacing": 17
+  },
   "hyprland/workspaces": {
     "format": "{icon}",
     "on-click": "activate"
