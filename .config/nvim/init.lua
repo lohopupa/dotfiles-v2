@@ -1,4 +1,8 @@
--- Bootstrap lazy.nvim plugin manager
+-- ============================================
+-- Neovim Main Configuration
+-- ============================================
+
+-- ============ BOOTSTRAP LAZY.NVIM ============
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.loop.fs_stat(lazypath) then
   vim.fn.system({
@@ -11,44 +15,20 @@ if not vim.loop.fs_stat(lazypath) then
   })
 end
 vim.opt.rtp:prepend(lazypath)
--- Basic settings
-vim.opt.number = true
-vim.opt.relativenumber = true
-vim.opt.expandtab = true
-vim.opt.shiftwidth = 2
-vim.opt.tabstop = 2
-vim.opt.ignorecase = true
-vim.opt.smartcase = true
-vim.o.list = true
-vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
-vim.o.inccommand = "split"
-vim.o.cursorline = true
-vim.o.scrolloff = 10
-vim.o.confirm = true
-vim.o.undofile = true
-vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
-vim.schedule(function()
-  vim.o.clipboard = "unnamedplus"
-end)
+-- ============ LOAD CONFIGURATION ============
+-- Must load config first (sets leader key)
+require("config").setup()
 
--- Leader key (MUST be before lazy.setup)
-vim.g.mapleader = " "
-
-vim.api.nvim_create_autocmd("TextYankPost", {
-  desc = "Highlight when yanking (copying) text",
-  group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
-  callback = function()
-    vim.hl.on_yank()
-  end,
-})
-vim.api.nvim_create_user_command("ExecuteLine", function()
-  local line = vim.fn.getline(".")
-  local output = vim.fn.systemlist(line)
-  vim.fn.append(vim.fn.line("."), output)
-end, {})
+-- ============ SETUP PLUGINS ============
 require("lazy").setup("plugins")
-require("utils")
+
+-- ============ LOAD ADDITIONAL MODULES ============
+require("utils")            -- Utility functions (case conversion, etc)
+require("autocmds").setup() -- Autocommands
+
+-- ============ LOAD KEYMAPS ============
+-- Keymaps are loaded on VeryLazy to ensure all plugins are loaded first
 vim.api.nvim_create_autocmd("User", {
   pattern = "VeryLazy",
   callback = function()

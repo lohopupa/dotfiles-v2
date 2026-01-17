@@ -1,3 +1,9 @@
+-- ============================================
+-- Plugin Manager Configuration
+-- ============================================
+-- This file aggregates all plugin specifications
+-- Each plugin category is organized in its own file
+
 local function flatten(tbl)
   local result = {}
   for _, item in ipairs(tbl) do
@@ -13,10 +19,13 @@ local function flatten(tbl)
 end
 
 return flatten({
-  require("plugins.telescope"),
-  require("plugins.lsp"),
-  require("plugins.editor"),
-  require("plugins.ui"),
-  require("plugins.git"),
-  require("plugins.completion"),
+  require("plugins.telescope"),   -- Fuzzy finder
+  require("plugins.lsp"),          -- LSP and completion (includes blink.cmp)
+  require("plugins.editor"),       -- Editor enhancements (treesitter, harpoon, etc)
+  require("plugins.ui"),           -- UI plugins (bufferline, which-key, oil, theme)
+  require("plugins.git"),          -- Git integration (gitsigns, lazygit, diffview)
+  require("plugins.completion"),   -- Additional completion (autopairs, gp.nvim)
+  require("plugins.llm"),          -- LLM integration
+  require("plugins.tmux"),         -- Tmux navigation
+  require("plugins.db"),           -- Database tools
 })

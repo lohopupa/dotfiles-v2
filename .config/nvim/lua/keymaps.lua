@@ -3,6 +3,9 @@ local M = {}
 function M.setup()
   local map = vim.keymap.set
 
+  -- ============ BASIC KEYMAPS ============
+  map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlights" })
+
   -- ============ LSP KEYMAPS (LspAttach) ============
   vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
@@ -132,19 +135,19 @@ function M.setup()
   map("n", "<leader>bx", ":bd<CR>", { silent = true, desc = "Close buffer" })
   map("n", "<leader>bX", ":bd!<CR>", { silent = true, desc = "Close buffer (force)" })
   map("n", "<leader>be", ":enew<CR>", { silent = true, desc = "New empty buffer" })
-  map("n", "<Tab>", ":BufferLineCycleNext<CR>", { silent = true })
-  map("n", "<S-Tab>", ":BufferLineCyclePrev<CR>", { silent = true })
+  map("n", "<Tab>", ":BufferLineCycleNext<CR>", { silent = true, desc = "Next buffer" })
+  map("n", "<S-Tab>", ":BufferLineCyclePrev<CR>", { silent = true, desc = "Prev buffer" })
 
   -- ============ FILE EXPLORER ============
   map("n", "<leader>.", ":Oil<CR>", { desc = "File explorer" })
 
   -- ============ SEARCH CENTERING ============
-  map("n", "n", "nzz")
-  map("n", "N", "Nzz")
-  map("n", "*", "*zz")
-  map("n", "#", "#zz")
-  map("n", "<C-d>", "<C-d>zz")
-  map("n", "<C-u>", "<C-u>zz")
+  map("n", "n", "nzz", { desc = "Next search (centered)" })
+  map("n", "N", "Nzz", { desc = "Prev search (centered)" })
+  map("n", "*", "*zz", { desc = "Search word (centered)" })
+  map("n", "#", "#zz", { desc = "Search word back (centered)" })
+  map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down (centered)" })
+  map("n", "<C-u>", "<C-u>zz", { desc = "Scroll up (centered)" })
 
   -- ============ GIT ============
   local gitsigns = require("gitsigns")
@@ -191,6 +194,7 @@ function M.setup()
   end, { desc = "To camelCase" })
 
   -- ============ OIL FILE BROWSER ============
+  -- Oil-specific keymaps (only available in oil buffers)
   vim.api.nvim_create_autocmd("FileType", {
     pattern = "oil",
     callback = function()
@@ -220,7 +224,7 @@ function M.setup()
         else
           vim.notify("Failed to chmod", vim.log.levels.ERROR)
         end
-      end, { buffer = true, desc = "Make file executable" })
+      end, { buffer = true, desc = "Oil: Make file executable" })
     end,
   })
 

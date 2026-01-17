@@ -1,36 +1,38 @@
--- ============ VIM SETTINGS & OPTIONS ============
+-- ============================================================================
+-- Neovim Configuration Settings
+-- ============================================================================
 
--- Line numbers
-vim.opt.number = true
-vim.opt.relativenumber = true
+local M = {}
 
--- Indentation
-vim.opt.expandtab = true
-vim.opt.shiftwidth = 2
-vim.opt.tabstop = 2
+function M.setup()
+  -- Leader key (MUST be before lazy.setup)
+  vim.g.mapleader = " "
 
--- Search
-vim.opt.ignorecase = true
-vim.opt.smartcase = true
+  -- ============ GENERAL SETTINGS ============
+  vim.opt.number = true
+  vim.opt.relativenumber = true
+  vim.opt.expandtab = true
+  vim.opt.shiftwidth = 2
+  vim.opt.tabstop = 2
+  vim.opt.ignorecase = true
+  vim.opt.smartcase = true
+  vim.opt.cursorline = true
+  vim.opt.scrolloff = 10
+  vim.opt.confirm = true
+  vim.opt.undofile = true
 
--- UI
-vim.o.list = true
-vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
-vim.o.cursorline = true
-vim.o.scrolloff = 10
-vim.o.inccommand = "split"
+  -- ============ LIST CHARACTERS ============
+  vim.opt.list = true
+  vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
 
--- Behavior
-vim.o.confirm = true
-vim.o.undofile = true
+  -- ============ INCREMENTAL COMMAND PREVIEW ============
+  vim.opt.inccommand = "split"
 
--- Nerd font detection
-vim.g.have_nerd_font = true
+  -- ============ CLIPBOARD ============
+  -- Schedule clipboard setup to avoid startup issues
+  vim.schedule(function()
+    vim.opt.clipboard = "unnamedplus"
+  end)
+end
 
--- Schedule clipboard setup for later
-vim.schedule(function()
-  vim.o.clipboard = "unnamedplus"
-end)
-
--- Leader key (MUST be set before lazy.setup)
-vim.g.mapleader = " "
+return M
