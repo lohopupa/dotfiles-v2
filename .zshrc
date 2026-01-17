@@ -5,6 +5,49 @@ export ZSH="$HOME/.oh-my-zsh"
 export EDITOR=nvim
 ZSH_THEME="agnoster"
 export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
+
+# ========================
+# Monokai Reversed Colors
+# ========================
+# Terminal color customization for monokai-reversed theme
+export MONOKAI_BG="#12141a"
+export MONOKAI_FG="#c6cad7"
+export MONOKAI_BLUE="#78dce8"
+export MONOKAI_GREEN="#a9dc76"
+export MONOKAI_YELLOW="#ffd866"
+export MONOKAI_RED="#fc6a67"
+export MONOKAI_PURPLE="#ab9df2"
+export MONOKAI_CYAN="#78e8c6"
+export MONOKAI_ORANGE="#fc9867"
+
+# ZSH syntax highlighting colors (monokai-reversed)
+typeset -A ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_STYLES[default]='fg=#c6cad7'
+ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=#fc6a67'
+ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=#ab9df2'
+ZSH_HIGHLIGHT_STYLES[alias]='fg=#a9dc76'
+ZSH_HIGHLIGHT_STYLES[builtin]='fg=#78dce8'
+ZSH_HIGHLIGHT_STYLES[function]='fg=#78dce8'
+ZSH_HIGHLIGHT_STYLES[command]='fg=#a9dc76'
+ZSH_HIGHLIGHT_STYLES[precommand]='fg=#a9dc76'
+ZSH_HIGHLIGHT_STYLES[commandseparator]='fg=#fc9867'
+ZSH_HIGHLIGHT_STYLES[hashed-command]='fg=#78dce8'
+ZSH_HIGHLIGHT_STYLES[path]='fg=#ffd866,underline'
+ZSH_HIGHLIGHT_STYLES[path_prefix]='fg=#ffd866'
+ZSH_HIGHLIGHT_STYLES[path_approx]='fg=#ffd866'
+ZSH_HIGHLIGHT_STYLES[globbing]='fg=#ab9df2'
+ZSH_HIGHLIGHT_STYLES[history-expansion]='fg=#78dce8'
+ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=#fc9867'
+ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=#fc9867'
+ZSH_HIGHLIGHT_STYLES[back-quoted-argument]='fg=#ab9df2'
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=#ffd866'
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=#ffd866'
+ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]='fg=#78e8c6'
+ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]='fg=#78e8c6'
+ZSH_HIGHLIGHT_STYLES[assign]='fg=#c6cad7'
+
+# ZSH autosuggestions color
+export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#4c526b'
 # ========================
 # Secrets
 # ========================
@@ -98,7 +141,7 @@ create_alias_if_exists() {
   if command -v "$cmd" &> /dev/null; then
     alias "$alias_name"="$alias_command"
   else
-    echo -e "$fg[red]Error:$reset_color Command $fg[yellow]$cmd$reset_color not found. Alias $fg[green]$alias_name$reset_color was not created.$reset_color" >&2
+    echo -e "\033[38;2;252;106;103mError:\033[0m Command \033[38;2;255;216;102m$cmd\033[0m not found. Alias \033[38;2;169;220;118m$alias_name\033[0m was not created.\033[0m" >&2
     if [[ ! " ${NA_TOOLS[@]} " =~ " $cmd " ]]; then
       NA_TOOLS+=("$cmd")
     fi
@@ -107,11 +150,11 @@ create_alias_if_exists() {
 
 check_missing_tools() {
   if [[ ${#NA_TOOLS[@]} -gt 0 ]]; then
-    echo -en "$fg[yellow]Missing tools:$reset_color"
-    printf "$fg[blue]"
+    echo -en "\033[38;2;255;216;102mMissing tools:\033[0m"
+    printf "\033[38;2;120;220;232m"
     printf "%s\n\t" "${NA_TOOLS[@]}"
-    printf "$reset_color"
-    echo -e "\r$fg[yellow]You can install them by running: $reset_color $fg[blue]yay -S \$NA_TOOLS $reset_color"
+    printf "\033[0m"
+    echo -e "\r\033[38;2;255;216;102mYou can install them by running: \033[0m \033[38;2;120;220;232myay -S \$NA_TOOLS \033[0m"
   fi
 }
 
@@ -340,7 +383,8 @@ prompt_dir() {
   else
     short_path=${PWD/#$HOME/\~}
   fi
-  prompt_segment blue $CURRENT_FG "$short_path"
+  # Use monokai-reversed blue color
+  prompt_segment 78dce8 $CURRENT_FG "$short_path"
 }
 
 
