@@ -4,7 +4,16 @@ return {
     dependencies = "nvim-tree/nvim-web-devicons",
     config = function()
       require("bufferline").setup({
-        options = { mode = "buffers", diagnostics = "nvim_lsp" },
+        options = {
+          mode = "buffers",
+          diagnostics = "nvim_lsp",
+          show_buffer_close_icons = true,
+          show_close_icon = false,
+          separator_style = "thin", -- or "slant", "thick", "padded_slant"
+          offsets = {
+            { filetype = "oil", text = "File Explorer", text_align = "center" },
+          },
+        },
       })
     end,
   },

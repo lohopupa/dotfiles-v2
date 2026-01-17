@@ -190,6 +190,40 @@ function M.setup()
     cc.convert_word(cc.to_camel_case)
   end, { desc = "To camelCase" })
 
+  -- ============ OIL FILE BROWSER ============
+  vim.api.nvim_create_autocmd("FileType", {
+    pattern = "oil",
+    callback = function()
+      vim.keymap.set("n", "<leader>x", function()
+        local oil = require("oil")
+        local entry = oil.get_cursor_entry()
+        if not entry then
+          vim.notify("No file under cursor", vim.log.levels.WARN)
+          return
+        end
+
+        local dir = oil.get_current_dir()
+        if not dir then
+          vim.notify("Not in a directory", vim.log.levels.WARN)
+          return
+        end
+
+        local filepath = dir .. entry.name
+
+        -- Make executable
+        vim.fn.system({ "chmod", "+x", filepath })
+
+        if vim.v.shell_error == 0 then
+          vim.notify("Made executable: " .. entry.name, vim.log.levels.INFO)
+          -- Refresh Oil to show updated permissions
+          vim.cmd("edit")
+        else
+          vim.notify("Failed to chmod", vim.log.levels.ERROR)
+        end
+      end, { buffer = true, desc = "Make file executable" })
+    end,
+  })
+
   -- Visual mode
   map(
     "x",
@@ -221,14 +255,5 @@ function M.setup()
     ":<C-u>lua require('utils').convert_selection(require('utils').to_camel_case)<CR>",
     { desc = "To camelCase" }
   )
-  map("n", "<leader>+x", function()
-    local cursor = vim.api.nvim_win_get_cursor(0)
-    local lnum = cursor[1]
-    local line = vim.api.nvim_buf_get_lines(0, lnum - 1, lnum, true)[1]
-    line = line:gsub(" ([r%-][w%-]).([r%-][w%-]).([r%-][w%-]). ", function(u, g, p)
-      return " " .. u .. "x" .. g .. "x" .. p .. "x "
-    end)
-    vim.api.nvim_buf_set_lines(0, lnum - 1, lnum, true, { line })
-  end, { desc = "Chmod +x" })
 end
 return M
