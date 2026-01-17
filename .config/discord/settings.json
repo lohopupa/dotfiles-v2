@@ -1,12 +1,12 @@
 {
   "chromiumSwitches": {},
-  "IS_MAXIMIZED": false,
+  "IS_MAXIMIZED": true,
   "IS_MINIMIZED": false,
   "WINDOW_BOUNDS": {
-    "x": 2582,
-    "y": 22,
-    "width": 2516,
-    "height": 1396
+    "x": 11,
+    "y": 11,
+    "width": 2538,
+    "height": 1418
   },
   "BACKGROUND_COLOR": "#121214",
   "SKIP_HOST_UPDATE": true,

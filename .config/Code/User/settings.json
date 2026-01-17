@@ -69,7 +69,7 @@
     ],
     "redhat.telemetry.enabled": false,
     "git.blame.statusBarItem.enabled": true,
-    "workbench.colorTheme": "Bearded Theme Monokai Reversed",
+    "workbench.colorTheme": "Bearded Theme Monokai Metallian",
     "editor.multiCursorModifier": "ctrlCmd",
     "telemetry.telemetryLevel": "off",
     "files.watcherExclude": {

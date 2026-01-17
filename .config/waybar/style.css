@@ -8,6 +8,19 @@ window#waybar {
   color: #cdd6f4;
 }
 
+tooltip {
+  background: rgba(30, 30, 46, 0.95);
+  color: #f9e2af;
+  border: 1px solid #45475a;
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 8px;
+}
+
+tooltip label {
+  color: #f9e2af;
+}
+
 #workspaces button {
   padding: 0 8px;
   color: #cdd6f4;
@@ -31,6 +44,7 @@ window#waybar {
 
 #tray {
   margin-right: 16px;
+  margin-left: 16px;
 }
 
 #mpris {
@@ -53,14 +67,50 @@ window#waybar {
   color: #cba6f7;
 }
 
+#temperature,
 #cpu {
   color: #f38ba8;
 }
 
+#custom-gpu-temp,
 #custom-gpu {
   color: #94e2d5;
 }
+
 #disk {
   padding: 0 10px;
   color: #eba0ac;
 }
+
+#custom-recording.recording {
+  color: #f38ba8;
+  background: linear-gradient(
+    135deg,
+    rgba(243, 139, 168, 0.25),
+    rgba(235, 160, 172, 0.25)
+  );
+  padding: 3px 4px;
+  margin: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid rgba(243, 139, 168, 0.4);
+  font-weight: bold;
+  /* box-shadow: 0 0 10px rgba(243, 139, 168, 0.3); */
+}
+
+#custom-recording.idle {
+  color: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+/* @keyframes pulse { */
+/*   0%, */
+/*   100% { */
+/*     opacity: 1; */
+/*     box-shadow: 0 0 10px rgba(243, 139, 168, 0.3); */
+/*   } */
+/*   50% { */
+/*     opacity: 0.7; */
+/*     box-shadow: 0 0 20px rgba(243, 139, 168, 0.5); */
+/*   } */
+/* } */

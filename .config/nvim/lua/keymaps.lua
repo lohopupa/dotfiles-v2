@@ -3,25 +3,86 @@ local M = {}
 function M.setup()
   local map = vim.keymap.set
 
-  -- ============ NAVIGATION ============
-  map("n", "<leader>gd", vim.lsp.buf.definition, { desc = "Go to definition" })
-  map("n", "<leader>gi", vim.lsp.buf.implementation, { desc = "Go to implementation" })
-  map("n", "<leader>gr", vim.lsp.buf.references, { desc = "Go to references" })
-  map("n", "<leader>gb", "<C-o>zz", { desc = "Go back" })
-  map("n", "<leader>gf", "<C-i>zz", { desc = "Go forward" })
+  -- ============ LSP KEYMAPS (LspAttach) ============
+  vim.api.nvim_create_autocmd("LspAttach", {
+    group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
+    callback = function(event)
+      local lsp_map = function(keys, func, desc, mode)
+        mode = mode or "n"
+        vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = "LSP: " .. desc })
+      end
+
+      -- Navigation
+      lsp_map("grd", require("telescope.builtin").lsp_definitions, "[G]oto [D]efinition")
+      lsp_map("grr", require("telescope.builtin").lsp_references, "[G]oto [R]eferences")
+      lsp_map("gri", require("telescope.builtin").lsp_implementations, "[G]oto [I]mplementation")
+      lsp_map("grt", require("telescope.builtin").lsp_type_definitions, "[G]oto [T]ype Definition")
+      lsp_map("grD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
+
+      -- Actions
+      lsp_map("grn", vim.lsp.buf.rename, "[R]e[n]ame")
+      lsp_map("gra", vim.lsp.buf.code_action, "[G]oto Code [A]ction", { "n", "x" })
+
+      -- Symbols
+      lsp_map("gO", require("telescope.builtin").lsp_document_symbols, "Open Document Symbols")
+      lsp_map("gW", require("telescope.builtin").lsp_dynamic_workspace_symbols, "Open Workspace Symbols")
+
+      -- Document highlight
+      local client = vim.lsp.get_client_by_id(event.data.client_id)
+
+      local function client_supports_method(client_, method, bufnr)
+        if vim.fn.has("nvim-0.11") == 1 then
+          return client_:supports_method(method, bufnr)
+        else
+          return client_.supports_method(method, { bufnr = bufnr })
+        end
+      end
+
+      if
+        client and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf)
+      then
+        local highlight_augroup = vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
+        vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
+          buffer = event.buf,
+          group = highlight_augroup,
+          callback = vim.lsp.buf.document_highlight,
+        })
+
+        vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
+          buffer = event.buf,
+          group = highlight_augroup,
+          callback = vim.lsp.buf.clear_references,
+        })
+
+        vim.api.nvim_create_autocmd("LspDetach", {
+          group = vim.api.nvim_create_augroup("lsp-detach", { clear = true }),
+          callback = function(event2)
+            vim.lsp.buf.clear_references()
+            vim.api.nvim_clear_autocmds({ group = "lsp-highlight", buffer = event2.buf })
+          end,
+        })
+      end
+
+      -- Inlay hints
+      if client and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
+        lsp_map("<leader>th", function()
+          vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
+        end, "[T]oggle Inlay [H]ints")
+      end
+    end,
+  })
 
   -- ============ SEARCH ============
   local telescope = require("telescope.builtin")
   map("n", "<leader>sf", telescope.find_files, { desc = "Search files" })
   map("n", "<leader>sg", telescope.live_grep, { desc = "Search grep" })
   map("n", "<leader>ss", telescope.current_buffer_fuzzy_find, { desc = "Search in file" })
+  map("n", "<leader>/", telescope.current_buffer_fuzzy_find, { desc = "Search in file" })
   map("n", "<leader>sy", telescope.lsp_document_symbols, { desc = "Search symbols" })
   map("n", "<leader>sY", telescope.lsp_workspace_symbols, { desc = "Search workspace symbols" })
   map("n", "<leader>sb", telescope.buffers, { desc = "Search buffers" })
 
-  -- ============ LSP ACTIONS ============
-  map("n", "<leader>la", vim.lsp.buf.code_action, { desc = "Code action" })
-  map("n", "<leader>lr", vim.lsp.buf.rename, { desc = "Rename" })
+  -- ============ LSP ACTIONS (Additional) ============
   map("n", "<leader>lh", vim.lsp.buf.hover, { desc = "Hover" })
   map("n", "<leader>ld", vim.diagnostic.open_float, { desc = "Line diagnostics" })
   map("n", "<leader>lf", function()
@@ -32,8 +93,18 @@ function M.setup()
   end, { desc = "Format selection" })
 
   -- ============ PROBLEMS ============
-  map("n", "<leader>pn", vim.diagnostic.goto_next, { desc = "Next problem" })
-  map("n", "<leader>pp", vim.diagnostic.goto_prev, { desc = "Prev problem" })
+  map("n", "<leader>pn", function()
+    vim.diagnostic.jump({ count = 1 })
+  end, { desc = "Next problem" })
+
+  map("n", "<leader>pp", function()
+    vim.diagnostic.jump({ count = -1 })
+  end, { desc = "Prev problem" })
+
+  map("n", "<leader>pl", telescope.diagnostics, { desc = "Problems list" })
+  -- ============ NAVIGATION (Back/Forward) ============
+  map("n", "<leader>gb", "<C-o>zz", { desc = "Go back" })
+  map("n", "<leader>gf", "<C-i>zz", { desc = "Go forward" })
 
   -- ============ SELECTION ============
   map("n", "<leader>v", function()
@@ -46,7 +117,7 @@ function M.setup()
     require("nvim-treesitter.incremental_selection").node_decremental()
   end, { desc = "Shrink selection" })
 
-  -- ============ BOOKMARKS ============
+  -- ============ BOOKMARKS (Harpoon) ============
   local harpoon = require("harpoon")
   map("n", "<leader>ma", function()
     harpoon:list():add()
@@ -54,6 +125,7 @@ function M.setup()
   map("n", "<leader>ml", function()
     harpoon.ui:toggle_quick_menu(harpoon:list())
   end, { desc = "List bookmarks" })
+
   -- ============ BUFFERS ============
   map("n", "<leader>bn", ":BufferLineCycleNext<CR>", { silent = true, desc = "Next buffer" })
   map("n", "<leader>bp", ":BufferLineCyclePrev<CR>", { silent = true, desc = "Prev buffer" })
@@ -76,7 +148,6 @@ function M.setup()
 
   -- ============ GIT ============
   local gitsigns = require("gitsigns")
-
   map("n", "<leader>gg", ":LazyGit<CR>", { desc = "LazyGit" })
   map("n", "<leader>gn", gitsigns.next_hunk, { desc = "Next hunk" })
   map("n", "<leader>gp", gitsigns.prev_hunk, { desc = "Prev hunk" })
@@ -87,74 +158,77 @@ function M.setup()
   map("n", "<leader>gD", ":DiffviewOpen<CR>", { desc = "Diff view" })
   map("n", "<leader>gq", ":DiffviewClose<CR>", { desc = "Close diff view" })
 
-  -- In keymaps.lua
+  -- ============ MULTI-CURSOR ============
   map("n", "mm", "<Plug>(VM-Find-Under)", { desc = "VM: Find next occurrence" })
   map("n", "mj", "<Plug>(VM-Add-Cursor-Down)", { desc = "VM: Add cursor down" })
   map("n", "mk", "<Plug>(VM-Add-Cursor-Up)", { desc = "VM: Add cursor up" })
-
-  vim.keymap.set("n", "<leader>e", function()
+  map("n", "ma", "*<Plug>(VM-Select-All)", { desc = "VM: Select all occurrences" })
+  -- ============ EXECUTE LINE ============
+  map("n", "<leader>e", function()
     local line = vim.fn.getline(".")
     local output = vim.fn.systemlist(line)
     vim.fn.append(vim.fn.line("."), output)
-  end, { noremap = true, silent = true })
+  end, { noremap = true, silent = true, desc = "Execute line" })
 
+  -- ============ CASE CONVERSION ============
   local cc = require("utils")
-  --Normal mode
+
+  -- Normal mode
   map("n", "<leader>tu", function()
     cc.convert_word(cc.to_upper)
   end, { desc = "To UPPER" })
-
   map("n", "<leader>tl", function()
     cc.convert_word(cc.to_lower)
   end, { desc = "To lower" })
-
   map("n", "<leader>ts", function()
     cc.convert_word(cc.to_snake_case)
   end, { desc = "To snake_case" })
-
   map("n", "<leader>tp", function()
     cc.convert_word(cc.to_pascal_case)
   end, { desc = "To PascalCase" })
-
   map("n", "<leader>tc", function()
     cc.convert_word(cc.to_camel_case)
   end, { desc = "To camelCase" })
 
-  -- Visual mode (proper way that works with multicursor)
+  -- Visual mode
   map(
     "x",
     "<leader>tu",
     ":<C-u>lua require('utils').convert_selection(require('utils').to_upper)<CR>",
     { desc = "To UPPER" }
   )
-
   map(
     "x",
     "<leader>tl",
     ":<C-u>lua require('utils').convert_selection(require('utils').to_lower)<CR>",
     { desc = "To lower" }
   )
-
   map(
     "x",
     "<leader>ts",
     ":<C-u>lua require('utils').convert_selection(require('utils').to_snake_case)<CR>",
     { desc = "To snake_case" }
   )
-
   map(
     "x",
     "<leader>tp",
     ":<C-u>lua require('utils').convert_selection(require('utils').to_pascal_case)<CR>",
     { desc = "To PascalCase" }
   )
-
   map(
     "x",
     "<leader>tc",
     ":<C-u>lua require('utils').convert_selection(require('utils').to_camel_case)<CR>",
     { desc = "To camelCase" }
   )
+  map("n", "<leader>+x", function()
+    local cursor = vim.api.nvim_win_get_cursor(0)
+    local lnum = cursor[1]
+    local line = vim.api.nvim_buf_get_lines(0, lnum - 1, lnum, true)[1]
+    line = line:gsub(" ([r%-][w%-]).([r%-][w%-]).([r%-][w%-]). ", function(u, g, p)
+      return " " .. u .. "x" .. g .. "x" .. p .. "x "
+    end)
+    vim.api.nvim_buf_set_lines(0, lnum - 1, lnum, true, { line })
+  end, { desc = "Chmod +x" })
 end
-
 return M

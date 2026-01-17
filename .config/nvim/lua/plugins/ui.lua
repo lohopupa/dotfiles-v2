@@ -15,7 +15,7 @@ return {
       local wk = require("which-key")
       wk.setup({ delay = 300 })
       wk.add({
-        { "<leader>g", group = "Git / Go to" },
+        { "<leader>g", group = "Git" },
         { "<leader>s", group = "Search" },
         { "<leader>l", group = "LSP" },
         { "<leader>p", group = "Problems" },
@@ -40,5 +40,28 @@ return {
     event = "VimEnter",
     dependencies = { "nvim-lua/plenary.nvim" },
     opts = { signs = false },
+  },
+  {
+    "Ferouk/bearded-nvim",
+    name = "bearded",
+    priority = 1000,
+    build = function()
+      local doc = vim.fs.joinpath(vim.fn.stdpath("data"), "lazy", "bearded", "doc")
+      pcall(vim.cmd, "helptags " .. doc)
+    end,
+    config = function()
+      require("bearded").setup({
+        flavor = "monokai-reversed",
+        transparent = false,
+        bold = true,
+        italic = true,
+        dim_inactive = false,
+        terminal_colors = true,
+        on_highlights = function(set, palette, opts)
+          set("Normal", { fg = palette.ui.default })
+        end,
+      })
+      vim.cmd.colorscheme("bearded")
+    end,
   },
 }

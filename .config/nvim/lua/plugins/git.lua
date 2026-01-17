@@ -23,4 +23,10 @@ return {
   {
     "tpope/vim-fugitive",
   },
+  {
+    "tronikelis/conflict-marker.nvim",
+    config = function()
+      require("conflict-marker").setup()
+    end,
+  },
 }

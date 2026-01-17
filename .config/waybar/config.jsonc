@@ -1,20 +1,35 @@
 {
-  "output": "DP-1",
+  "output": "DP-2",
   "layer": "top",
   "position": "top",
   "height": 30,
 
-  "modules-left": ["hyprland/workspaces", "mpris"],
+  "modules-left": ["hyprland/workspaces", "tray", "mpris"],
   "modules-center": ["clock"],
   "modules-right": [
+    "custom/recording",
     "hyprland/language",
     "pulseaudio",
     "memory",
     "cpu",
+    "temperature",
     "custom/gpu",
-    "disk",
-    "tray"
+    "custom/gpu-temp",
+    "disk"
   ],
+  "custom/recording": {
+    "exec": "~/.config/waybar/scripts/recording-indicator.sh",
+    "return-type": "json",
+    "interval": 2,
+    "format": "{}"
+  },
+  "temperature": {
+    "hwmon-path": "/sys/devices/pci0000:00/0000:00:18.3/hwmon/hwmon6/temp1_input",
+    "critical-threshold": 90,
+    "format": "{temperatureC}°C",
+    "format-critical": "{temperatureC}°C ⚠",
+    "tooltip-format": "CPU Tctl: {temperatureC}°C"
+  },
   "tray": {
     "icon-size": 12,
     "spacing": 17
@@ -71,13 +86,19 @@
   },
 
   "cpu": {
-    "format": "CPU: {usage}%",
+    "format": "CPU: {usage}% /",
     "tooltip": true
   },
 
   "custom/gpu": {
     "exec": "nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null || echo 'N/A'",
-    "format": "GPU: {}%",
+    "format": "GPU: {}% /",
+    "interval": 5,
+    "tooltip": false
+  },
+  "custom/gpu-temp": {
+    "exec": "nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null || echo 'N/A'",
+    "format": "{}°C",
     "interval": 5,
     "tooltip": false
   }
