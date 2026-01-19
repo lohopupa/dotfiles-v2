@@ -127,7 +127,7 @@ return {
     config = function()
       require("oil").setup({
         default_file_explorer = true,
-        columns = { "icon", "size" },
+        columns = { "icon" },
         skip_confirm_for_simple_edits = true,
         watch_for_changes = true,
 
@@ -145,6 +145,9 @@ return {
           rm = function(path)
             return true
           end,
+        },
+        win_options = {
+          signcolumn = "yes:2",
         },
       })
     end,

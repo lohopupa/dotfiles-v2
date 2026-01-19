@@ -23,12 +23,8 @@ function M.setup()
   vim.opt.scrolloff = 10
   vim.opt.confirm = true
   vim.opt.colorcolumn = tostring(M.line_length)
-
-  -- ============ LIST CHARACTERS ============
   vim.opt.list = true
   vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
-
-  -- ============ INCREMENTAL COMMAND PREVIEW ============
   vim.opt.inccommand = "split"
 
   -- ============ CLIPBOARD ============
