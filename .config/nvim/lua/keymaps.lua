@@ -12,23 +12,57 @@ function M.setup()
     callback = function(event)
       local lsp_map = function(keys, func, desc, mode)
         mode = mode or "n"
-        vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = "LSP: " .. desc })
+        vim.keymap.set(
+          mode,
+          keys,
+          func,
+          { buffer = event.buf, desc = "LSP: " .. desc }
+        )
       end
 
       -- Navigation
-      lsp_map("grd", require("telescope.builtin").lsp_definitions, "[G]oto [D]efinition")
-      lsp_map("grr", require("telescope.builtin").lsp_references, "[G]oto [R]eferences")
-      lsp_map("gri", require("telescope.builtin").lsp_implementations, "[G]oto [I]mplementation")
-      lsp_map("grt", require("telescope.builtin").lsp_type_definitions, "[G]oto [T]ype Definition")
+      lsp_map(
+        "grd",
+        require("telescope.builtin").lsp_definitions,
+        "[G]oto [D]efinition"
+      )
+      lsp_map(
+        "grr",
+        require("telescope.builtin").lsp_references,
+        "[G]oto [R]eferences"
+      )
+      lsp_map(
+        "gri",
+        require("telescope.builtin").lsp_implementations,
+        "[G]oto [I]mplementation"
+      )
+      lsp_map(
+        "grt",
+        require("telescope.builtin").lsp_type_definitions,
+        "[G]oto [T]ype Definition"
+      )
       lsp_map("grD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
 
       -- Actions
       lsp_map("grn", vim.lsp.buf.rename, "[R]e[n]ame")
-      lsp_map("gra", vim.lsp.buf.code_action, "[G]oto Code [A]ction", { "n", "x" })
+      lsp_map(
+        "gra",
+        vim.lsp.buf.code_action,
+        "[G]oto Code [A]ction",
+        { "n", "x" }
+      )
 
       -- Symbols
-      lsp_map("gO", require("telescope.builtin").lsp_document_symbols, "Open Document Symbols")
-      lsp_map("gW", require("telescope.builtin").lsp_dynamic_workspace_symbols, "Open Workspace Symbols")
+      lsp_map(
+        "gO",
+        require("telescope.builtin").lsp_document_symbols,
+        "Open Document Symbols"
+      )
+      lsp_map(
+        "gW",
+        require("telescope.builtin").lsp_dynamic_workspace_symbols,
+        "Open Workspace Symbols"
+      )
 
       -- Document highlight
       local client = vim.lsp.get_client_by_id(event.data.client_id)
@@ -42,9 +76,15 @@ function M.setup()
       end
 
       if
-        client and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf)
+        client
+        and client_supports_method(
+          client,
+          vim.lsp.protocol.Methods.textDocument_documentHighlight,
+          event.buf
+        )
       then
-        local highlight_augroup = vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
+        local highlight_augroup =
+          vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
         vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
           buffer = event.buf,
           group = highlight_augroup,
@@ -61,15 +101,27 @@ function M.setup()
           group = vim.api.nvim_create_augroup("lsp-detach", { clear = true }),
           callback = function(event2)
             vim.lsp.buf.clear_references()
-            vim.api.nvim_clear_autocmds({ group = "lsp-highlight", buffer = event2.buf })
+            vim.api.nvim_clear_autocmds({
+              group = "lsp-highlight",
+              buffer = event2.buf,
+            })
           end,
         })
       end
 
       -- Inlay hints
-      if client and client_supports_method(client, vim.lsp.protocol.Methods.textDocument_inlayHint, event.buf) then
+      if
+        client
+        and client_supports_method(
+          client,
+          vim.lsp.protocol.Methods.textDocument_inlayHint,
+          event.buf
+        )
+      then
         lsp_map("<leader>th", function()
-          vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
+          vim.lsp.inlay_hint.enable(
+            not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf })
+          )
         end, "[T]oggle Inlay [H]ints")
       end
     end,
@@ -79,15 +131,40 @@ function M.setup()
   local telescope = require("telescope.builtin")
   map("n", "<leader>sf", telescope.find_files, { desc = "Search files" })
   map("n", "<leader>sg", telescope.live_grep, { desc = "Search grep" })
-  map("n", "<leader>ss", telescope.current_buffer_fuzzy_find, { desc = "Search in file" })
-  map("n", "<leader>/", telescope.current_buffer_fuzzy_find, { desc = "Search in file" })
-  map("n", "<leader>sy", telescope.lsp_document_symbols, { desc = "Search symbols" })
-  map("n", "<leader>sY", telescope.lsp_workspace_symbols, { desc = "Search workspace symbols" })
+  map(
+    "n",
+    "<leader>ss",
+    telescope.current_buffer_fuzzy_find,
+    { desc = "Search in file" }
+  )
+  map(
+    "n",
+    "<leader>/",
+    telescope.current_buffer_fuzzy_find,
+    { desc = "Search in file" }
+  )
+  map(
+    "n",
+    "<leader>sy",
+    telescope.lsp_document_symbols,
+    { desc = "Search symbols" }
+  )
+  map(
+    "n",
+    "<leader>sY",
+    telescope.lsp_workspace_symbols,
+    { desc = "Search workspace symbols" }
+  )
   map("n", "<leader>sb", telescope.buffers, { desc = "Search buffers" })
 
   -- ============ LSP ACTIONS (Additional) ============
   map("n", "<leader>lh", vim.lsp.buf.hover, { desc = "Hover" })
-  map("n", "<leader>ld", vim.diagnostic.open_float, { desc = "Line diagnostics" })
+  map(
+    "n",
+    "<leader>ld",
+    vim.diagnostic.open_float,
+    { desc = "Line diagnostics" }
+  )
   map("n", "<leader>lf", function()
     require("conform").format({ async = true, lsp_fallback = true })
   end, { desc = "Format file" })
@@ -130,13 +207,43 @@ function M.setup()
   end, { desc = "List bookmarks" })
 
   -- ============ BUFFERS ============
-  map("n", "<leader>bn", ":BufferLineCycleNext<CR>", { silent = true, desc = "Next buffer" })
-  map("n", "<leader>bp", ":BufferLineCyclePrev<CR>", { silent = true, desc = "Prev buffer" })
+  map(
+    "n",
+    "<leader>bn",
+    ":BufferLineCycleNext<CR>",
+    { silent = true, desc = "Next buffer" }
+  )
+  map(
+    "n",
+    "<leader>bp",
+    ":BufferLineCyclePrev<CR>",
+    { silent = true, desc = "Prev buffer" }
+  )
   map("n", "<leader>bx", ":bd<CR>", { silent = true, desc = "Close buffer" })
-  map("n", "<leader>bX", ":bd!<CR>", { silent = true, desc = "Close buffer (force)" })
-  map("n", "<leader>be", ":enew<CR>", { silent = true, desc = "New empty buffer" })
-  map("n", "<Tab>", ":BufferLineCycleNext<CR>", { silent = true, desc = "Next buffer" })
-  map("n", "<S-Tab>", ":BufferLineCyclePrev<CR>", { silent = true, desc = "Prev buffer" })
+  map(
+    "n",
+    "<leader>bX",
+    ":bd!<CR>",
+    { silent = true, desc = "Close buffer (force)" }
+  )
+  map(
+    "n",
+    "<leader>be",
+    ":enew<CR>",
+    { silent = true, desc = "New empty buffer" }
+  )
+  map(
+    "n",
+    "<Tab>",
+    ":BufferLineCycleNext<CR>",
+    { silent = true, desc = "Next buffer" }
+  )
+  map(
+    "n",
+    "<S-Tab>",
+    ":BufferLineCyclePrev<CR>",
+    { silent = true, desc = "Prev buffer" }
+  )
 
   -- ============ FILE EXPLORER ============
   map("n", "<leader>.", ":Oil<CR>", { desc = "File explorer" })
@@ -165,7 +272,12 @@ function M.setup()
   map("n", "mm", "<Plug>(VM-Find-Under)", { desc = "VM: Find next occurrence" })
   map("n", "mj", "<Plug>(VM-Add-Cursor-Down)", { desc = "VM: Add cursor down" })
   map("n", "mk", "<Plug>(VM-Add-Cursor-Up)", { desc = "VM: Add cursor up" })
-  map("n", "ma", "*<Plug>(VM-Select-All)", { desc = "VM: Select all occurrences" })
+  map(
+    "n",
+    "ma",
+    "*<Plug>(VM-Select-All)",
+    { desc = "VM: Select all occurrences" }
+  )
   -- ============ EXECUTE LINE ============
   map("n", "<leader>e", function()
     local line = vim.fn.getline(".")
@@ -192,6 +304,12 @@ function M.setup()
   map("n", "<leader>tc", function()
     cc.convert_word(cc.to_camel_case)
   end, { desc = "To camelCase" })
+
+  -- ============ Undo tree ============
+  -- Keymap for undo tree plugin
+  map("n", "<leader>u", function()
+    require("undotree").toggle()
+  end, { desc = "Toggle Undo Tree" })
 
   -- ============ OIL FILE BROWSER ============
   -- Oil-specific keymaps (only available in oil buffers)

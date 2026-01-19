@@ -32,6 +32,7 @@ return {
         { "<leader>m", group = "Marks/Bookmarks" },
         { "<leader>b", group = "Buffers" },
         { "<leader>t", group = "Toggle/Transform" },
+        { "<leader>u", group = "Undo Tree" },
 
         -- Top-level keymaps
         { "<leader>.", desc = "File explorer" },
