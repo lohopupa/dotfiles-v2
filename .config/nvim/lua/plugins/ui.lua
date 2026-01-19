@@ -125,8 +125,25 @@ return {
     dependencies = { "nvim-tree/nvim-web-devicons" },
     config = function()
       require("oil").setup({
+        default_file_explorer = true,
+        columns = { "icon", "size" },
+        skip_confirm_for_simple_edits = true,
+        watch_for_changes = true,
+
         view_options = {
           show_hidden = true,
+        },
+        git = {
+          -- Return true to automatically git add/mv/rm files
+          add = function(path)
+            return true
+          end,
+          mv = function(src_path, dest_path)
+            return true
+          end,
+          rm = function(path)
+            return true
+          end,
         },
       })
     end,
@@ -138,14 +155,39 @@ return {
     opts = { signs = false },
   },
   {
+    "nvim-treesitter/nvim-treesitter-context",
+    dependencies = { "nvim-treesitter/nvim-treesitter" },
+    config = function()
+      require("treesitter-context").setup({
+        enable = true,
+        max_lines = 3,
+        -- trim_scope = "outer",
+        patterns = {
+          default = {
+            "class",
+            "function",
+            "method",
+            -- "for",
+            -- "while",
+            -- "if",
+            "switch",
+            -- "case",
+          },
+        },
+      })
+    end,
+  },
+  {
     "Ferouk/bearded-nvim",
     name = "bearded",
     priority = 1000,
     build = function()
-      local doc = vim.fs.joinpath(vim.fn.stdpath("data"), "lazy", "bearded", "doc")
+      local doc =
+        vim.fs.joinpath(vim.fn.stdpath("data"), "lazy", "bearded", "doc")
       pcall(vim.cmd, "helptags " .. doc)
     end,
     config = function()
+      local config = require("config")
       require("bearded").setup({
         flavor = "monokai-reversed",
         transparent = false,
@@ -155,6 +197,8 @@ return {
         terminal_colors = true,
         on_highlights = function(set, palette, opts)
           set("Normal", { fg = palette.ui.default })
+          -- Customize ColorColumn (synced with config.line_length)
+          set("ColorColumn", { bg = "#25272D" }) -- Change this hex color to your preference
         end,
       })
       vim.cmd.colorscheme("bearded")

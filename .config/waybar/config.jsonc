@@ -5,9 +5,8 @@
   "height": 30,
 
   "modules-left": ["hyprland/workspaces", "tray", "mpris"],
-  "modules-center": ["clock"],
+  "modules-center": ["clock", "custom/recording"],
   "modules-right": [
-    "custom/recording",
     "hyprland/language",
     "pulseaudio",
     "memory",

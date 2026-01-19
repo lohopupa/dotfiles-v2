@@ -3,7 +3,7 @@
 # ========================
 export ZSH="$HOME/.oh-my-zsh"
 export EDITOR=nvim
-ZSH_THEME="agnoster"
+ZSH_THEME=""  # Disable Oh My Zsh theme to use Pure
 export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 
 # ========================
@@ -48,6 +48,27 @@ ZSH_HIGHLIGHT_STYLES[assign]='fg=#c6cad7'
 
 # ZSH autosuggestions color
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#4c526b'
+
+# ========================
+# Pure Prompt Configuration
+# ========================
+fpath+=($HOME/.zsh/pure)
+autoload -U promptinit; promptinit
+
+# Pure prompt colors (Bearded Monokai-reversed theme)
+zstyle ':prompt:pure:prompt:success' color '#a9dc76'      # green for prompt symbol
+zstyle ':prompt:pure:prompt:error' color '#fc6a67'        # red for error
+zstyle ':prompt:pure:path' color '#78dce8'                # blue for path
+zstyle ':prompt:pure:git:branch' color '#ab9df2'          # purple for git branch
+zstyle ':prompt:pure:git:action' color '#fc9867'          # orange for git action
+zstyle ':prompt:pure:git:dirty' color '#ffd866'           # yellow for dirty state
+zstyle ':prompt:pure:virtualenv' color '#78e8c6'          # cyan for virtualenv
+zstyle ':prompt:pure:user' color '#c6cad7'                # foreground for user
+zstyle ':prompt:pure:host' color '#78dce8'                # blue for host
+zstyle ':prompt:pure:execution_time' color '#ffd866'      # yellow for execution time
+
+prompt pure
+
 # ========================
 # Secrets
 # ========================
@@ -95,6 +116,7 @@ alias df=duf
 alias sss='/home/lohopupa/dev/cat-ssh/./script.sh'
 alias whatthecommit='git commit -m "$(curl -s https://whatthecommit.com/index.txt)"'
 alias flushdns='sudo systemctl restart systemd-resolved'
+alias nvim.='nvim .'
 DOCKER_PSS=('--format' "table {{.ID}}\\t{{.Status}}\\t{{.Names}}\\t{{.Ports}}")
 
 # ========================

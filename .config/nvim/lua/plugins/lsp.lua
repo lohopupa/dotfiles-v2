@@ -81,6 +81,7 @@ return {
         },
       })
 
+      local config = require("config")
       local capabilities = require("blink.cmp").get_lsp_capabilities()
 
       local servers = {
@@ -98,6 +99,12 @@ return {
             Lua = {
               completion = { callSnippet = "Replace" },
               diagnostics = { globals = { "vim" } },
+              format = {
+                enable = true,
+                defaultConfig = {
+                  max_line_length = tostring(config.line_length),
+                },
+              },
             },
           },
         },
@@ -137,6 +144,9 @@ return {
   {
     "stevearc/conform.nvim",
     config = function()
+      local config = require("config")
+      local line_length = tostring(config.line_length)
+
       require("conform").setup({
         formatters_by_ft = {
           lua = { "stylua" },
@@ -154,13 +164,18 @@ return {
         },
         formatters = {
           stylua = {
-            prepend_args = { "--indent-type", "Spaces", "--indent-width", "2" },
+            prepend_args = { "--indent-type", "Spaces", "--indent-width", "2", "--column-width", line_length },
           },
           black = {
-            prepend_args = { "--line-length=88" },
+            prepend_args = { "--line-length=" .. line_length },
           },
           prettier = {
-            prepend_args = { "--use-tabs=false", "--tab-width=2", "--trailing-comma=none" },
+            prepend_args = {
+              "--use-tabs=false",
+              "--tab-width=2",
+              "--trailing-comma=none",
+              "--print-width=" .. line_length,
+            },
           },
           csharpier = {
             command = "dotnet-csharpier",

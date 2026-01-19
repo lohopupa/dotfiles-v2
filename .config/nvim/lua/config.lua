@@ -4,6 +4,9 @@
 
 local M = {}
 
+-- ============ GLOBAL CONSTANTS ============
+M.line_length = 80
+
 function M.setup()
   -- Leader key (MUST be before lazy.setup)
   vim.g.mapleader = " "
@@ -19,7 +22,7 @@ function M.setup()
   vim.opt.cursorline = true
   vim.opt.scrolloff = 10
   vim.opt.confirm = true
-  vim.opt.undofile = true
+  vim.opt.colorcolumn = tostring(M.line_length)
 
   -- ============ LIST CHARACTERS ============
   vim.opt.list = true
