@@ -1,14 +1,14 @@
 [user]
-	email = lohopupa@gmail.com
-	name = Lohopupa
+    email = lohopupa@gmail.com
+    name = Lohopupa
 
 [alias]
     co = checkout
-	bug = !~/.config/git/scripts/commit_with_counter.sh bug
-	ft = !~/.config/git/scripts/commit_with_counter.sh feature
-	test = !~/.config/git/scripts/commit_with_counter.sh test
-	deploy = !~/.config/git/scripts/commit_with_counter.sh deploy
-	ci = !~/.config/git/scripts/commit_with_counter.sh ci
+    bug = !~/.config/git/scripts/commit_with_counter.sh bug
+    ft = !~/.config/git/scripts/commit_with_counter.sh feature
+    test = !~/.config/git/scripts/commit_with_counter.sh test
+    deploy = !~/.config/git/scripts/commit_with_counter.sh deploy
+    ci = !~/.config/git/scripts/commit_with_counter.sh ci
     
     # _log = log --graph --oneline --decorate --all
     ; drop = !git add . && git reset --hard HEAD
@@ -30,23 +30,23 @@
 
 [init]
     defaultBranch = main
-	# templateDir = /home/lohopupa/.git-precommit
+    # templateDir = /home/lohopupa/.git-precommit
 [credential]
-	helper = store
+    helper = store
 [push]
-	autoSetupRemote = true
+    autoSetupRemote = true
     default = current
 
 [pull]
-	rebase = false
+    rebase = false
 
 [diff]
   algorithm = histogram
   colorMoved = plain
   mnemonicPrefix = true
 [rerere]
-	enabled = true
-	autoupdate = true
+    enabled = true
+    autoupdate = true
 [url "git@gitlab.aic:"]
     insteadOf = "aic:"
 
@@ -56,9 +56,9 @@
 [url "git@git.lab:"]
     insteadOf = "homelab"
 [core]
-	excludesfile = /home/lohopupa/.gitignore_global
+    excludesfile = /home/lohopupa/.gitignore_global
 [filter "lfs"]
-	process = git-lfs filter-process
-	required = true
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
+    process = git-lfs filter-process
+    required = true
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
