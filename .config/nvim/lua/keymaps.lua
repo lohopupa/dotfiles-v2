@@ -5,7 +5,10 @@ function M.setup()
 
   -- ============ BASIC KEYMAPS ============
   map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlights" })
-
+  vim.keymap.set("n", "<leader>x", function()
+    local line = vim.fn.getline(".")
+    vim.cmd("silent lua " .. line)
+  end, { noremap = true })
   -- ============ LSP KEYMAPS (LspAttach) ============
   vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
@@ -244,7 +247,12 @@ function M.setup()
     ":BufferLineCyclePrev<CR>",
     { silent = true, desc = "[B]uffer [P]revious" }
   )
-  map("n", "<leader>bx", ":bd<CR>", { silent = true, desc = "[B]uffer [X] Close" })
+  map(
+    "n",
+    "<leader>bx",
+    ":bd<CR>",
+    { silent = true, desc = "[B]uffer [X] Close" }
+  )
   map(
     "n",
     "<leader>bX",
@@ -288,11 +296,26 @@ function M.setup()
   map("n", "<leader>gn", gitsigns.next_hunk, { desc = "[G]it [N]ext hunk" })
   map("n", "<leader>gp", gitsigns.prev_hunk, { desc = "[G]it [P]revious hunk" })
   map("n", "<leader>gs", gitsigns.stage_hunk, { desc = "[G]it [S]tage hunk" })
-  map("n", "<leader>gu", gitsigns.undo_stage_hunk, { desc = "[G]it [U]ndo stage hunk" })
-  map("n", "<leader>gP", gitsigns.preview_hunk, { desc = "[G]it [P]review hunk" })
+  map(
+    "n",
+    "<leader>gu",
+    gitsigns.undo_stage_hunk,
+    { desc = "[G]it [U]ndo stage hunk" }
+  )
+  map(
+    "n",
+    "<leader>gP",
+    gitsigns.preview_hunk,
+    { desc = "[G]it [P]review hunk" }
+  )
   map("n", "<leader>gB", gitsigns.blame_line, { desc = "[G]it [B]lame line" })
   map("n", "<leader>gD", ":DiffviewOpen<CR>", { desc = "[G]it [D]iff view" })
-  map("n", "<leader>gq", ":DiffviewClose<CR>", { desc = "[G]it [Q]uit diff view" })
+  map(
+    "n",
+    "<leader>gq",
+    ":DiffviewClose<CR>",
+    { desc = "[G]it [Q]uit diff view" }
+  )
 
   -- ============ GIT CONFLICT RESOLUTION ============
   -- Accept conflict versions
@@ -308,7 +331,12 @@ function M.setup()
     ":Conflict theirs<CR>",
     { desc = "[G]it [C]onflict [T]heirs (incoming)" }
   )
-  map("n", "<leader>gcb", ":Conflict both<CR>", { desc = "[G]it [C]onflict [B]oth" })
+  map(
+    "n",
+    "<leader>gcb",
+    ":Conflict both<CR>",
+    { desc = "[G]it [C]onflict [B]oth" }
+  )
   map(
     "n",
     "<leader>gcd",
@@ -324,9 +352,24 @@ function M.setup()
   end, { desc = "[G]it [C]onflict [P]revious" })
 
   -- ============ MULTI-CURSOR ============
-  map("n", "mm", "<Plug>(VM-Find-Under)", { desc = "[M]ulti [M]atch: Find next occurrence" })
-  map("n", "mj", "<Plug>(VM-Add-Cursor-Down)", { desc = "[M]ulti cursor [J] Add cursor down" })
-  map("n", "mk", "<Plug>(VM-Add-Cursor-Up)", { desc = "[M]ulti cursor [K] Add cursor up" })
+  map(
+    "n",
+    "mm",
+    "<Plug>(VM-Find-Under)",
+    { desc = "[M]ulti [M]atch: Find next occurrence" }
+  )
+  map(
+    "n",
+    "mj",
+    "<Plug>(VM-Add-Cursor-Down)",
+    { desc = "[M]ulti cursor [J] Add cursor down" }
+  )
+  map(
+    "n",
+    "mk",
+    "<Plug>(VM-Add-Cursor-Up)",
+    { desc = "[M]ulti cursor [K] Add cursor up" }
+  )
   map(
     "n",
     "ma",
