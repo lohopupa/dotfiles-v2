@@ -26,14 +26,37 @@ return {
   -- Conflict resolution with visual markers
   {
     "tronikelis/conflict-marker.nvim",
+    lazy = false,
     config = function()
       require("conflict-marker").setup({
-        -- Highlight conflict markers
-        highlights = {
-          current = "DiffAdd",
-          incoming = "DiffChange",
-          ancestor = "DiffDelete",
-        },
+        highlights = true,
+      })
+
+      vim.api.nvim_set_hl(0, "ConflictOurs", { bg = "#3a4235" })
+      vim.api.nvim_set_hl(0, "ConflictOursMarker", {
+        bg = "#4a5545",
+        fg = "#a6e22e",
+        bold = true,
+      })
+
+      vim.api.nvim_set_hl(0, "ConflictTheirs", { bg = "#2f3842" })
+      vim.api.nvim_set_hl(0, "ConflictTheirsMarker", {
+        bg = "#3f4852",
+        fg = "#66d9ef",
+        bold = true,
+      })
+
+      vim.api.nvim_set_hl(0, "ConflictMid", {
+        bg = "#3a3b35",
+        fg = "#75715e",
+        bold = true,
+      })
+
+      vim.api.nvim_set_hl(0, "ConflictBase", { bg = "#423842" })
+      vim.api.nvim_set_hl(0, "ConflictBaseMarker", {
+        bg = "#523852",
+        fg = "#ae81ff",
+        bold = true,
       })
     end,
   },

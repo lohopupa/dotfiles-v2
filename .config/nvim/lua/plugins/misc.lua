@@ -1,4 +1,5 @@
 return {
+  { "brenoprata10/nvim-highlight-colors" },
   {
     "OXY2DEV/markview.nvim",
     lazy = false,

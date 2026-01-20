@@ -212,7 +212,6 @@ return {
         terminal_colors = true,
         on_highlights = function(set, palette, opts)
           set("Normal", { fg = palette.ui.default })
-          -- Customize ColorColumn (synced with config.line_length)
           set("ColorColumn", { bg = "#25272D" }) -- Change this hex color to your preference
         end,
       })

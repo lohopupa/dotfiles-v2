@@ -156,7 +156,32 @@ function M.setup()
     { desc = "Search workspace symbols" }
   )
   map("n", "<leader>sb", telescope.buffers, { desc = "Search buffers" })
+  map(
+    "n",
+    "<leader>sc",
+    ":Telescope conflict_files<CR>",
+    { desc = "Search conflict files" }
+  )
+  map(
+    "n",
+    "<leader>gca",
+    ":Telescope conflict_markers<CR>",
+    { desc = "Search conflicts (all files)" }
+  )
 
+  map(
+    "n",
+    "<leader>gcf",
+    ":Telescope conflict_markers_current<CR>",
+    { desc = "Search conflicts (current file)" }
+  )
+
+  map(
+    "n",
+    "<leader>gcl",
+    ":Telescope conflict_files<CR>",
+    { desc = "List conflict files" }
+  )
   -- ============ LSP ACTIONS (Additional) ============
   map("n", "<leader>lh", vim.lsp.buf.hover, { desc = "Hover" })
   map(
@@ -274,53 +299,29 @@ function M.setup()
   map(
     "n",
     "<leader>gco",
-    "<Plug>(conflict-marker-ourselves)",
-    { desc = "Accept ours (current)" }
+    ":Conflict ours<CR>",
+    { desc = "Accept [o]urs (current)" }
   )
   map(
     "n",
     "<leader>gct",
-    "<Plug>(conflict-marker-themselves)",
-    { desc = "Accept theirs (incoming)" }
+    ":Conflict theirs<CR>",
+    { desc = "Accept [t]heirs (incoming)" }
   )
+  map("n", "<leader>gcb", ":Conflict both<CR>", { desc = "Accept [b]oth" })
   map(
     "n",
-    "<leader>gcb",
-    "<Plug>(conflict-marker-both)",
-    { desc = "Accept both" }
+    "<leader>gcd",
+    ":Conflict none<CR>",
+    { desc = "[d]iscard/Accept none" }
   )
-  map(
-    "n",
-    "<leader>gcn",
-    "<Plug>(conflict-marker-none)",
-    { desc = "Accept none" }
-  )
+  map("n", "<leader>gcn", function()
+    vim.fn.search("^<\\{7\\} \\|^=\\{7\\}$\\|^>\\{7\\} ", "W")
+  end, { desc = "Next conflict" })
 
-  -- Navigate conflicts
-  map(
-    "n",
-    "<leader>gcj",
-    "<Plug>(conflict-marker-next-hunk)",
-    { desc = "Next conflict" }
-  )
-  map(
-    "n",
-    "<leader>gck",
-    "<Plug>(conflict-marker-prev-hunk)",
-    { desc = "Prev conflict" }
-  )
-  map(
-    "n",
-    "]x",
-    "<Plug>(conflict-marker-next-hunk)",
-    { desc = "Next conflict" }
-  )
-  map(
-    "n",
-    "[x",
-    "<Plug>(conflict-marker-prev-hunk)",
-    { desc = "Prev conflict" }
-  )
+  map("n", "<leader>gcp", function()
+    vim.fn.search("^<\\{7\\} \\|^=\\{7\\}$\\|^>\\{7\\} ", "bW")
+  end, { desc = "Prev conflict" })
 
   -- ============ MULTI-CURSOR ============
   map("n", "mm", "<Plug>(VM-Find-Under)", { desc = "VM: Find next occurrence" })

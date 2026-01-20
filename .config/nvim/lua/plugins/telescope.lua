@@ -11,14 +11,14 @@ return {
           "^venv/",
           "__pycache__",
           "%.pyc$",
-          "^target/",     -- Rust
-          "^build/",      -- General build output
-          "^dist/",       -- Distribution files
-          "%.o$",         -- C/C++ object files
-          "%.class$",     -- Java class files
-          "^.next/",      -- Next.js
-          "^.nuxt/",      -- Nuxt.js
-          "%.min%.js$",   -- Minified JS
+          "^target/", -- Rust
+          "^build/", -- General build output
+          "^dist/", -- Distribution files
+          "%.o$", -- C/C++ object files
+          "%.class$", -- Java class files
+          "^.next/", -- Next.js
+          "^.nuxt/", -- Nuxt.js
+          "%.min%.js$", -- Minified JS
         },
       },
       pickers = {
@@ -30,5 +30,6 @@ return {
         },
       },
     })
+    require("telescope").load_extension("conflict_files")
   end,
 }
