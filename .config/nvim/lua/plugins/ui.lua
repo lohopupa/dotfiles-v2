@@ -68,6 +68,17 @@ return {
         { "<leader>gb", desc = "Go back" },
         { "<leader>gf", desc = "Go forward" },
 
+        -- Git conflict resolution
+        { "<leader>gc", group = "Conflicts" },
+        { "<leader>gco", desc = "Accept ours (current)" },
+        { "<leader>gct", desc = "Accept theirs (incoming)" },
+        { "<leader>gcb", desc = "Accept both" },
+        { "<leader>gcn", desc = "Accept none" },
+        { "<leader>gcj", desc = "Next conflict" },
+        { "<leader>gck", desc = "Prev conflict" },
+        { "]x", desc = "Next conflict" },
+        { "[x", desc = "Prev conflict" },
+
         -- Problems group keymaps
         { "<leader>pn", desc = "Next problem" },
         { "<leader>pp", desc = "Prev problem" },

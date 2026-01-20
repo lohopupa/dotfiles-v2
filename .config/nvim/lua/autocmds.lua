@@ -23,6 +23,12 @@ function M.setup()
     local output = vim.fn.systemlist(line)
     vim.fn.append(vim.fn.line("."), output)
   end, {})
+  vim.api.nvim_create_autocmd("FileType", {
+    pattern = "kulala",
+    callback = function()
+      vim.opt.foldlevel = 99
+    end,
+  })
 end
 
 return M

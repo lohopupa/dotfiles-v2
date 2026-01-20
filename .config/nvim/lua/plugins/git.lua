@@ -23,10 +23,18 @@ return {
   {
     "tpope/vim-fugitive",
   },
+  -- Conflict resolution with visual markers
   {
     "tronikelis/conflict-marker.nvim",
     config = function()
-      require("conflict-marker").setup()
+      require("conflict-marker").setup({
+        -- Highlight conflict markers
+        highlights = {
+          current = "DiffAdd",
+          incoming = "DiffChange",
+          ancestor = "DiffDelete",
+        },
+      })
     end,
   },
   {

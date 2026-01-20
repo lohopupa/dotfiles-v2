@@ -268,6 +268,59 @@ function M.setup()
   map("n", "<leader>gD", ":DiffviewOpen<CR>", { desc = "Diff view" })
   map("n", "<leader>gq", ":DiffviewClose<CR>", { desc = "Close diff view" })
 
+  -- ============ GIT CONFLICT RESOLUTION ============
+  -- Accept conflict versions
+  map(
+    "n",
+    "<leader>gco",
+    "<Plug>(conflict-marker-ourselves)",
+    { desc = "Accept ours (current)" }
+  )
+  map(
+    "n",
+    "<leader>gct",
+    "<Plug>(conflict-marker-themselves)",
+    { desc = "Accept theirs (incoming)" }
+  )
+  map(
+    "n",
+    "<leader>gcb",
+    "<Plug>(conflict-marker-both)",
+    { desc = "Accept both" }
+  )
+  map(
+    "n",
+    "<leader>gcn",
+    "<Plug>(conflict-marker-none)",
+    { desc = "Accept none" }
+  )
+
+  -- Navigate conflicts
+  map(
+    "n",
+    "<leader>gcj",
+    "<Plug>(conflict-marker-next-hunk)",
+    { desc = "Next conflict" }
+  )
+  map(
+    "n",
+    "<leader>gck",
+    "<Plug>(conflict-marker-prev-hunk)",
+    { desc = "Prev conflict" }
+  )
+  map(
+    "n",
+    "]x",
+    "<Plug>(conflict-marker-next-hunk)",
+    { desc = "Next conflict" }
+  )
+  map(
+    "n",
+    "[x",
+    "<Plug>(conflict-marker-prev-hunk)",
+    { desc = "Prev conflict" }
+  )
+
   -- ============ MULTI-CURSOR ============
   map("n", "mm", "<Plug>(VM-Find-Under)", { desc = "VM: Find next occurrence" })
   map("n", "mj", "<Plug>(VM-Add-Cursor-Down)", { desc = "VM: Add cursor down" })
@@ -377,5 +430,55 @@ function M.setup()
     ":<C-u>lua require('utils').convert_selection(require('utils').to_camel_case)<CR>",
     { desc = "To camelCase" }
   )
+
+  -- ============ KULALA (REST CLIENT) ============
+  -- HTTP requests and REST API testing
+  map("n", "<leader>rs", function()
+    require("kulala").run()
+  end, { desc = "Send the request" })
+
+  map("n", "<leader>rt", function()
+    require("kulala").toggle_view()
+  end, { desc = "Toggle between request and response" })
+
+  map("n", "<leader>rp", function()
+    require("kulala").jump_prev()
+  end, { desc = "Jump to previous request" })
+
+  map("n", "<leader>rn", function()
+    require("kulala").jump_next()
+  end, { desc = "Jump to next request" })
+
+  map("n", "<leader>ra", function()
+    require("kulala").run_all()
+  end, { desc = "Run all requests" })
+
+  map("n", "<leader>rr", function()
+    require("kulala").replay()
+  end, { desc = "Replay the last run request" })
+
+  map("n", "<leader>ri", function()
+    require("kulala").inspect()
+  end, { desc = "Inspect the current request" })
+
+  map("n", "<leader>re", function()
+    require("kulala").set_selected_env()
+  end, { desc = "Set the environment" })
+
+  map("n", "<leader>rc", function()
+    require("kulala").copy()
+  end, { desc = "Copy the current request as cURL" })
+
+  map("n", "<leader>rg", function()
+    require("kulala").search()
+  end, { desc = "Search for requests" })
+
+  map("n", "<leader>rq", function()
+    require("kulala").close()
+  end, { desc = "Close kulala window" })
+
+  map("n", "<leader>rb", function()
+    require("kulala").scratchpad()
+  end, { desc = "Open scratchpad" })
 end
 return M
