@@ -30,7 +30,7 @@ local function search_conflict_markers(opts)
   opts = opts or {}
 
   -- Pattern matches <<<<<<< HEAD, ======= and >>>>>>> markers
-  local pattern = "^(<{7}|={7}|>{7})"
+  local pattern = "^(<{7,}|={7,}|>{7,})"
 
   pickers
     .new(opts, {
@@ -72,7 +72,7 @@ local function search_conflict_markers_current(opts)
     return
   end
 
-  local pattern = "^(<{7}|={7}|>{7})"
+  local pattern = "^(<{7,}|={7,}|>{7,})"
 
   pickers
     .new(opts, {

@@ -129,170 +129,170 @@ function M.setup()
 
   -- ============ SEARCH ============
   local telescope = require("telescope.builtin")
-  map("n", "<leader>sf", telescope.find_files, { desc = "Search files" })
-  map("n", "<leader>sg", telescope.live_grep, { desc = "Search grep" })
+  map("n", "<leader>sf", telescope.find_files, { desc = "[S]earch [F]iles" })
+  map("n", "<leader>sg", telescope.live_grep, { desc = "[S]earch [G]rep" })
   map(
     "n",
     "<leader>ss",
     telescope.current_buffer_fuzzy_find,
-    { desc = "Search in file" }
+    { desc = "[S]earch in [S]ame file" }
   )
   map(
     "n",
     "<leader>/",
     telescope.current_buffer_fuzzy_find,
-    { desc = "Search in file" }
+    { desc = "[/] Search in current file" }
   )
   map(
     "n",
     "<leader>sy",
     telescope.lsp_document_symbols,
-    { desc = "Search symbols" }
+    { desc = "[S]earch s[Y]mbols" }
   )
   map(
     "n",
     "<leader>sY",
     telescope.lsp_workspace_symbols,
-    { desc = "Search workspace symbols" }
+    { desc = "[S]earch workspace s[Y]mbols" }
   )
-  map("n", "<leader>sb", telescope.buffers, { desc = "Search buffers" })
+  map("n", "<leader>sb", telescope.buffers, { desc = "[S]earch [B]uffers" })
   map(
     "n",
     "<leader>sc",
     ":Telescope conflict_files<CR>",
-    { desc = "Search conflict files" }
+    { desc = "[S]earch [C]onflict files" }
   )
   map(
     "n",
     "<leader>gca",
     ":Telescope conflict_markers<CR>",
-    { desc = "Search conflicts (all files)" }
+    { desc = "[G]it [C]onflicts [A]ll files" }
   )
 
   map(
     "n",
     "<leader>gcf",
     ":Telescope conflict_markers_current<CR>",
-    { desc = "Search conflicts (current file)" }
+    { desc = "[G]it [C]onflicts current [F]ile" }
   )
 
   map(
     "n",
     "<leader>gcl",
     ":Telescope conflict_files<CR>",
-    { desc = "List conflict files" }
+    { desc = "[G]it [C]onflict files [L]ist" }
   )
   -- ============ LSP ACTIONS (Additional) ============
-  map("n", "<leader>lh", vim.lsp.buf.hover, { desc = "Hover" })
+  map("n", "<leader>lh", vim.lsp.buf.hover, { desc = "[L]SP [H]over" })
   map(
     "n",
     "<leader>ld",
     vim.diagnostic.open_float,
-    { desc = "Line diagnostics" }
+    { desc = "[L]ine [D]iagnostics" }
   )
   map("n", "<leader>lf", function()
     require("conform").format({ async = true, lsp_fallback = true })
-  end, { desc = "Format file" })
+  end, { desc = "[L]SP [F]ormat file" })
   map("v", "<leader>lf", function()
     require("conform").format({ async = true, lsp_fallback = true })
-  end, { desc = "Format selection" })
+  end, { desc = "[L]SP [F]ormat selection" })
 
   -- ============ PROBLEMS ============
   map("n", "<leader>pn", function()
     vim.diagnostic.jump({ count = 1 })
-  end, { desc = "Next problem" })
+  end, { desc = "[P]roblem [N]ext" })
 
   map("n", "<leader>pp", function()
     vim.diagnostic.jump({ count = -1 })
-  end, { desc = "Prev problem" })
+  end, { desc = "[P]roblem [P]revious" })
 
-  map("n", "<leader>pl", telescope.diagnostics, { desc = "Problems list" })
+  map("n", "<leader>pl", telescope.diagnostics, { desc = "[P]roblems [L]ist" })
   -- ============ NAVIGATION (Back/Forward) ============
-  map("n", "<leader>gb", "<C-o>zz", { desc = "Go back" })
-  map("n", "<leader>gf", "<C-i>zz", { desc = "Go forward" })
+  map("n", "<leader>gb", "<C-o>zz", { desc = "[G]o [B]ack" })
+  map("n", "<leader>gf", "<C-i>zz", { desc = "[G]o [F]orward" })
 
   -- ============ SELECTION ============
   map("n", "<leader>v", function()
     require("nvim-treesitter.incremental_selection").init_selection()
-  end, { desc = "Start selection" })
+  end, { desc = "Start [V]isual selection" })
   map("v", "<leader>v", function()
     require("nvim-treesitter.incremental_selection").node_incremental()
-  end, { desc = "Expand selection" })
+  end, { desc = "Expand [V]isual selection" })
   map("v", "<leader>V", function()
     require("nvim-treesitter.incremental_selection").node_decremental()
-  end, { desc = "Shrink selection" })
+  end, { desc = "Shrink [V]isual selection" })
 
   -- ============ BOOKMARKS (Harpoon) ============
   local harpoon = require("harpoon")
   map("n", "<leader>ma", function()
     harpoon:list():add()
-  end, { desc = "Add bookmark" })
+  end, { desc = "[M]ark [A]dd bookmark" })
   map("n", "<leader>ml", function()
     harpoon.ui:toggle_quick_menu(harpoon:list())
-  end, { desc = "List bookmarks" })
+  end, { desc = "[M]arks [L]ist bookmarks" })
 
   -- ============ BUFFERS ============
   map(
     "n",
     "<leader>bn",
     ":BufferLineCycleNext<CR>",
-    { silent = true, desc = "Next buffer" }
+    { silent = true, desc = "[B]uffer [N]ext" }
   )
   map(
     "n",
     "<leader>bp",
     ":BufferLineCyclePrev<CR>",
-    { silent = true, desc = "Prev buffer" }
+    { silent = true, desc = "[B]uffer [P]revious" }
   )
-  map("n", "<leader>bx", ":bd<CR>", { silent = true, desc = "Close buffer" })
+  map("n", "<leader>bx", ":bd<CR>", { silent = true, desc = "[B]uffer [X] Close" })
   map(
     "n",
     "<leader>bX",
     ":bd!<CR>",
-    { silent = true, desc = "Close buffer (force)" }
+    { silent = true, desc = "[B]uffer [X] Close (force)" }
   )
   map(
     "n",
     "<leader>be",
     ":enew<CR>",
-    { silent = true, desc = "New empty buffer" }
+    { silent = true, desc = "[B]uffer [E]mpty new" }
   )
   map(
     "n",
     "<Tab>",
     ":BufferLineCycleNext<CR>",
-    { silent = true, desc = "Next buffer" }
+    { silent = true, desc = "[Tab] Next buffer" }
   )
   map(
     "n",
     "<S-Tab>",
     ":BufferLineCyclePrev<CR>",
-    { silent = true, desc = "Prev buffer" }
+    { silent = true, desc = "[Shift-Tab] Previous buffer" }
   )
 
   -- ============ FILE EXPLORER ============
-  map("n", "<leader>.", ":Oil<CR>", { desc = "File explorer" })
+  map("n", "<leader>.", ":Oil<CR>", { desc = "[.] File explorer" })
 
   -- ============ SEARCH CENTERING ============
-  map("n", "n", "nzz", { desc = "Next search (centered)" })
-  map("n", "N", "Nzz", { desc = "Prev search (centered)" })
-  map("n", "*", "*zz", { desc = "Search word (centered)" })
-  map("n", "#", "#zz", { desc = "Search word back (centered)" })
-  map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down (centered)" })
-  map("n", "<C-u>", "<C-u>zz", { desc = "Scroll up (centered)" })
+  map("n", "n", "nzz", { desc = "[n]ext search (centered)" })
+  map("n", "N", "Nzz", { desc = "[N] Previous search (centered)" })
+  map("n", "*", "*zz", { desc = "[*] Search word (centered)" })
+  map("n", "#", "#zz", { desc = "[#] Search word back (centered)" })
+  map("n", "<C-d>", "<C-d>zz", { desc = "[Ctrl-d] Scroll down (centered)" })
+  map("n", "<C-u>", "<C-u>zz", { desc = "[Ctrl-u] Scroll up (centered)" })
 
   -- ============ GIT ============
   local gitsigns = require("gitsigns")
-  map("n", "<leader>gg", ":LazyGit<CR>", { desc = "LazyGit" })
-  map("n", "<leader>gr", gitsigns.reset_hunk, { desc = "Reset hunk" })
-  map("n", "<leader>gn", gitsigns.next_hunk, { desc = "Next hunk" })
-  map("n", "<leader>gp", gitsigns.prev_hunk, { desc = "Prev hunk" })
-  map("n", "<leader>gs", gitsigns.stage_hunk, { desc = "Stage hunk" })
-  map("n", "<leader>gu", gitsigns.undo_stage_hunk, { desc = "Undo stage hunk" })
-  map("n", "<leader>gP", gitsigns.preview_hunk, { desc = "Preview hunk" })
-  map("n", "<leader>gB", gitsigns.blame_line, { desc = "Blame line" })
-  map("n", "<leader>gD", ":DiffviewOpen<CR>", { desc = "Diff view" })
-  map("n", "<leader>gq", ":DiffviewClose<CR>", { desc = "Close diff view" })
+  map("n", "<leader>gg", ":LazyGit<CR>", { desc = "[G]it [G]UI (LazyGit)" })
+  map("n", "<leader>gr", gitsigns.reset_hunk, { desc = "[G]it [R]eset hunk" })
+  map("n", "<leader>gn", gitsigns.next_hunk, { desc = "[G]it [N]ext hunk" })
+  map("n", "<leader>gp", gitsigns.prev_hunk, { desc = "[G]it [P]revious hunk" })
+  map("n", "<leader>gs", gitsigns.stage_hunk, { desc = "[G]it [S]tage hunk" })
+  map("n", "<leader>gu", gitsigns.undo_stage_hunk, { desc = "[G]it [U]ndo stage hunk" })
+  map("n", "<leader>gP", gitsigns.preview_hunk, { desc = "[G]it [P]review hunk" })
+  map("n", "<leader>gB", gitsigns.blame_line, { desc = "[G]it [B]lame line" })
+  map("n", "<leader>gD", ":DiffviewOpen<CR>", { desc = "[G]it [D]iff view" })
+  map("n", "<leader>gq", ":DiffviewClose<CR>", { desc = "[G]it [Q]uit diff view" })
 
   -- ============ GIT CONFLICT RESOLUTION ============
   -- Accept conflict versions
@@ -300,45 +300,45 @@ function M.setup()
     "n",
     "<leader>gco",
     ":Conflict ours<CR>",
-    { desc = "Accept [o]urs (current)" }
+    { desc = "[G]it [C]onflict [O]urs (current)" }
   )
   map(
     "n",
     "<leader>gct",
     ":Conflict theirs<CR>",
-    { desc = "Accept [t]heirs (incoming)" }
+    { desc = "[G]it [C]onflict [T]heirs (incoming)" }
   )
-  map("n", "<leader>gcb", ":Conflict both<CR>", { desc = "Accept [b]oth" })
+  map("n", "<leader>gcb", ":Conflict both<CR>", { desc = "[G]it [C]onflict [B]oth" })
   map(
     "n",
     "<leader>gcd",
     ":Conflict none<CR>",
-    { desc = "[d]iscard/Accept none" }
+    { desc = "[G]it [C]onflict [D]iscard/Accept none" }
   )
   map("n", "<leader>gcn", function()
     vim.fn.search("^<\\{7\\} \\|^=\\{7\\}$\\|^>\\{7\\} ", "W")
-  end, { desc = "Next conflict" })
+  end, { desc = "[G]it [C]onflict [N]ext" })
 
   map("n", "<leader>gcp", function()
     vim.fn.search("^<\\{7\\} \\|^=\\{7\\}$\\|^>\\{7\\} ", "bW")
-  end, { desc = "Prev conflict" })
+  end, { desc = "[G]it [C]onflict [P]revious" })
 
   -- ============ MULTI-CURSOR ============
-  map("n", "mm", "<Plug>(VM-Find-Under)", { desc = "VM: Find next occurrence" })
-  map("n", "mj", "<Plug>(VM-Add-Cursor-Down)", { desc = "VM: Add cursor down" })
-  map("n", "mk", "<Plug>(VM-Add-Cursor-Up)", { desc = "VM: Add cursor up" })
+  map("n", "mm", "<Plug>(VM-Find-Under)", { desc = "[M]ulti [M]atch: Find next occurrence" })
+  map("n", "mj", "<Plug>(VM-Add-Cursor-Down)", { desc = "[M]ulti cursor [J] Add cursor down" })
+  map("n", "mk", "<Plug>(VM-Add-Cursor-Up)", { desc = "[M]ulti cursor [K] Add cursor up" })
   map(
     "n",
     "ma",
     "*<Plug>(VM-Select-All)",
-    { desc = "VM: Select all occurrences" }
+    { desc = "[M]ulti cursor [A]ll: Select all occurrences" }
   )
   -- ============ EXECUTE LINE ============
   map("n", "<leader>e", function()
     local line = vim.fn.getline(".")
     local output = vim.fn.systemlist(line)
     vim.fn.append(vim.fn.line("."), output)
-  end, { noremap = true, silent = true, desc = "Execute line" })
+  end, { noremap = true, silent = true, desc = "[E]xecute current line" })
 
   -- ============ CASE CONVERSION ============
   local cc = require("utils")
@@ -346,25 +346,25 @@ function M.setup()
   -- Normal mode
   map("n", "<leader>tu", function()
     cc.convert_word(cc.to_upper)
-  end, { desc = "To UPPER" })
+  end, { desc = "[T]ext [U]PPER" })
   map("n", "<leader>tl", function()
     cc.convert_word(cc.to_lower)
-  end, { desc = "To lower" })
+  end, { desc = "[T]ext [L]ower" })
   map("n", "<leader>ts", function()
     cc.convert_word(cc.to_snake_case)
-  end, { desc = "To snake_case" })
+  end, { desc = "[T]ext [S]nake_case" })
   map("n", "<leader>tp", function()
     cc.convert_word(cc.to_pascal_case)
-  end, { desc = "To PascalCase" })
+  end, { desc = "[T]ext [P]ascalCase" })
   map("n", "<leader>tc", function()
     cc.convert_word(cc.to_camel_case)
-  end, { desc = "To camelCase" })
+  end, { desc = "[T]ext [C]amelCase" })
 
   -- ============ Undo tree ============
   -- Keymap for undo tree plugin
   map("n", "<leader>u", function()
     require("undotree").toggle()
-  end, { desc = "Toggle Undo Tree" })
+  end, { desc = "[U]ndo tree toggle" })
 
   -- ============ OIL FILE BROWSER ============
   -- Oil-specific keymaps (only available in oil buffers)
@@ -406,81 +406,81 @@ function M.setup()
     "x",
     "<leader>tu",
     ":<C-u>lua require('utils').convert_selection(require('utils').to_upper)<CR>",
-    { desc = "To UPPER" }
+    { desc = "[T]ext [U]PPER (visual)" }
   )
   map(
     "x",
     "<leader>tl",
     ":<C-u>lua require('utils').convert_selection(require('utils').to_lower)<CR>",
-    { desc = "To lower" }
+    { desc = "[T]ext [L]ower (visual)" }
   )
   map(
     "x",
     "<leader>ts",
     ":<C-u>lua require('utils').convert_selection(require('utils').to_snake_case)<CR>",
-    { desc = "To snake_case" }
+    { desc = "[T]ext [S]nake_case (visual)" }
   )
   map(
     "x",
     "<leader>tp",
     ":<C-u>lua require('utils').convert_selection(require('utils').to_pascal_case)<CR>",
-    { desc = "To PascalCase" }
+    { desc = "[T]ext [P]ascalCase (visual)" }
   )
   map(
     "x",
     "<leader>tc",
     ":<C-u>lua require('utils').convert_selection(require('utils').to_camel_case)<CR>",
-    { desc = "To camelCase" }
+    { desc = "[T]ext [C]amelCase (visual)" }
   )
 
   -- ============ KULALA (REST CLIENT) ============
   -- HTTP requests and REST API testing
   map("n", "<leader>rs", function()
     require("kulala").run()
-  end, { desc = "Send the request" })
+  end, { desc = "[R]EST [S]end request" })
 
   map("n", "<leader>rt", function()
     require("kulala").toggle_view()
-  end, { desc = "Toggle between request and response" })
+  end, { desc = "[R]EST [T]oggle request/response view" })
 
   map("n", "<leader>rp", function()
     require("kulala").jump_prev()
-  end, { desc = "Jump to previous request" })
+  end, { desc = "[R]EST [P]revious request" })
 
   map("n", "<leader>rn", function()
     require("kulala").jump_next()
-  end, { desc = "Jump to next request" })
+  end, { desc = "[R]EST [N]ext request" })
 
   map("n", "<leader>ra", function()
     require("kulala").run_all()
-  end, { desc = "Run all requests" })
+  end, { desc = "[R]EST [A]ll requests" })
 
   map("n", "<leader>rr", function()
     require("kulala").replay()
-  end, { desc = "Replay the last run request" })
+  end, { desc = "[R]EST [R]eplay last request" })
 
   map("n", "<leader>ri", function()
     require("kulala").inspect()
-  end, { desc = "Inspect the current request" })
+  end, { desc = "[R]EST [I]nspect current request" })
 
   map("n", "<leader>re", function()
     require("kulala").set_selected_env()
-  end, { desc = "Set the environment" })
+  end, { desc = "[R]EST [E]nvironment set" })
 
   map("n", "<leader>rc", function()
     require("kulala").copy()
-  end, { desc = "Copy the current request as cURL" })
+  end, { desc = "[R]EST [C]opy as cURL" })
 
   map("n", "<leader>rg", function()
     require("kulala").search()
-  end, { desc = "Search for requests" })
+  end, { desc = "[R]EST [G]rep/search requests" })
 
   map("n", "<leader>rq", function()
     require("kulala").close()
-  end, { desc = "Close kulala window" })
+  end, { desc = "[R]EST [Q]uit/close window" })
 
   map("n", "<leader>rb", function()
     require("kulala").scratchpad()
-  end, { desc = "Open scratchpad" })
+  end, { desc = "[R]EST scratchpad [B]uffer" })
 end
 return M

@@ -32,30 +32,44 @@ return {
         highlights = true,
       })
 
-      vim.api.nvim_set_hl(0, "ConflictOurs", { bg = "#3a4235" })
+      -- Monokai reversed theme colors for conflict markers
+      -- "Ours" section (current branch) - green theme
+      vim.api.nvim_set_hl(0, "ConflictOurs", { 
+        bg = "#49483e", 
+        fg = "#f8f8f2" 
+      })
       vim.api.nvim_set_hl(0, "ConflictOursMarker", {
-        bg = "#4a5545",
-        fg = "#a6e22e",
+        bg = "#a6e22e",
+        fg = "#272822",
         bold = true,
       })
 
-      vim.api.nvim_set_hl(0, "ConflictTheirs", { bg = "#2f3842" })
+      -- "Theirs" section (incoming branch) - blue theme  
+      vim.api.nvim_set_hl(0, "ConflictTheirs", { 
+        bg = "#49483e", 
+        fg = "#f8f8f2" 
+      })
       vim.api.nvim_set_hl(0, "ConflictTheirsMarker", {
-        bg = "#3f4852",
-        fg = "#66d9ef",
+        bg = "#66d9ef",
+        fg = "#272822",
         bold = true,
       })
 
+      -- Middle separator - orange theme
       vim.api.nvim_set_hl(0, "ConflictMid", {
-        bg = "#3a3b35",
-        fg = "#75715e",
+        bg = "#fd971f",
+        fg = "#272822",
         bold = true,
       })
 
-      vim.api.nvim_set_hl(0, "ConflictBase", { bg = "#423842" })
+      -- Base section (common ancestor) - purple theme
+      vim.api.nvim_set_hl(0, "ConflictBase", { 
+        bg = "#49483e", 
+        fg = "#f8f8f2" 
+      })
       vim.api.nvim_set_hl(0, "ConflictBaseMarker", {
-        bg = "#523852",
-        fg = "#ae81ff",
+        bg = "#ae81ff",
+        fg = "#272822",
         bold = true,
       })
     end,
