@@ -259,6 +259,7 @@ function M.setup()
   -- ============ GIT ============
   local gitsigns = require("gitsigns")
   map("n", "<leader>gg", ":LazyGit<CR>", { desc = "LazyGit" })
+  map("n", "<leader>gr", gitsigns.reset_hunk, { desc = "Reset hunk" })
   map("n", "<leader>gn", gitsigns.next_hunk, { desc = "Next hunk" })
   map("n", "<leader>gp", gitsigns.prev_hunk, { desc = "Prev hunk" })
   map("n", "<leader>gs", gitsigns.stage_hunk, { desc = "Stage hunk" })

@@ -40,7 +40,10 @@ return {
       sources = {
         default = { "lsp", "path", "snippets", "lazydev" },
         providers = {
-          lazydev = { module = "lazydev.integrations.blink", score_offset = 100 },
+          lazydev = {
+            module = "lazydev.integrations.blink",
+            score_offset = 100,
+          },
         },
       },
       snippets = { preset = "luasnip" },
@@ -111,7 +114,8 @@ return {
         omnisharp = {
           cmd = {
             "dotnet",
-            vim.fn.stdpath("data") .. "/mason/packages/omnisharp/libexec/OmniSharp.dll",
+            vim.fn.stdpath("data")
+              .. "/mason/packages/omnisharp/libexec/OmniSharp.dll",
           },
           enable_roslyn_analyzers = true,
           enable_import_completion = true,
@@ -132,7 +136,12 @@ return {
         handlers = {
           function(server_name)
             local server = servers[server_name] or {}
-            server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
+            server.capabilities = vim.tbl_deep_extend(
+              "force",
+              {},
+              capabilities,
+              server.capabilities or {}
+            )
             require("lspconfig")[server_name].setup(server)
           end,
         },
@@ -164,7 +173,14 @@ return {
         },
         formatters = {
           stylua = {
-            prepend_args = { "--indent-type", "Spaces", "--indent-width", "2", "--column-width", line_length },
+            prepend_args = {
+              "--indent-type",
+              "Spaces",
+              "--indent-width",
+              "2",
+              "--column-width",
+              line_length,
+            },
           },
           black = {
             prepend_args = { "--line-length=" .. line_length },
