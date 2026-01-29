@@ -16,7 +16,6 @@ function M.setup()
       vim.hl.on_yank()
     end,
   })
-
   -- ============ EXECUTE LINE COMMAND ============
   vim.api.nvim_create_user_command("ExecuteLine", function()
     local line = vim.fn.getline(".")
@@ -29,6 +28,15 @@ function M.setup()
       vim.opt.foldlevel = 99
     end,
   })
+  vim.api.nvim_create_autocmd("FileType", {
+    pattern = "qf",
+    command = "wincmd L",
+  })
+  -- ============ AUTO REVERT MODE ===============
+  vim.api.nvim_create_autocmd(
+    { "FocusGained", "BufEnter" },
+    { command = "silent! checktime" }
+  )
 end
 
 return M

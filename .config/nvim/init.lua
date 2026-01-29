@@ -17,14 +17,13 @@ end
 vim.opt.rtp:prepend(lazypath)
 
 -- ============ LOAD CONFIGURATION ============
--- Must load config first (sets leader key)
 require("config").setup()
 
 -- ============ SETUP PLUGINS ============
 require("lazy").setup("plugins")
 
 -- ============ LOAD ADDITIONAL MODULES ============
-require("utils")            -- Utility functions (case conversion, etc)
+require("utils") -- Utility functions (case conversion, etc)
 require("autocmds").setup() -- Autocommands
 
 -- ============ LOAD KEYMAPS ============

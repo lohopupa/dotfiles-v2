@@ -27,6 +27,7 @@ function M.setup()
   vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
   vim.opt.inccommand = "split"
   vim.opt.whichwrap:append("h,l")
+
   -- ============ CLIPBOARD ============
   -- Schedule clipboard setup to avoid startup issues
   vim.schedule(function()

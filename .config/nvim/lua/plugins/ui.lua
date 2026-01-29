@@ -141,7 +141,16 @@ return {
         columns = { "icon" },
         skip_confirm_for_simple_edits = true,
         watch_for_changes = true,
-
+        is_hidden_file = function(name, bufnr)
+          -- Custom logic to check if file matches gitignore patterns
+          local git_cmd = string.format(
+            "cd %s && git check-ignore '%s' 2>/dev/null",
+            vim.fn.fnamemodify(vim.fn.expand("%"), ":p:h"),
+            name
+          )
+          local result = vim.fn.system(git_cmd)
+          return vim.v.shell_error == 0 -- Hidden if in gitignore
+        end,
         view_options = {
           show_hidden = true,
         },
@@ -217,5 +226,17 @@ return {
       })
       vim.cmd.colorscheme("bearded")
     end,
+  },
+  {
+    "lukas-reineke/indent-blankline.nvim",
+    main = "ibl",
+    opts = {
+      indent = {
+        char = "▏", -- or "│", "▎", etc.
+      },
+      scope = {
+        enabled = true,
+      },
+    },
   },
 }

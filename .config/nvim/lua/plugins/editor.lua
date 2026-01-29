@@ -2,6 +2,7 @@ return {
   {
     "mg979/vim-visual-multi",
   },
+  { "yochem/jq-playground.nvim" },
   {
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",

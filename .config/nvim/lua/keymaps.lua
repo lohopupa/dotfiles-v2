@@ -2,13 +2,20 @@ local M = {}
 
 function M.setup()
   local map = vim.keymap.set
-
+  -- Search for visually selected text
+  vim.keymap.set(
+    "v",
+    "//",
+    'y/\\V<C-R>=escape(@","/\\\\")<CR><CR>',
+    { noremap = true }
+  )
   -- ============ BASIC KEYMAPS ============
   map("n", "<Esc>", "<cmd>nohlsearch<CR>", { desc = "Clear search highlights" })
-  vim.keymap.set("n", "<leader>x", function()
-    local line = vim.fn.getline(".")
-    vim.cmd("silent lua " .. line)
-  end, { noremap = true })
+  map("n", "<leader>w", ":write<CR>", { desc = "[W]rite current buffer" })
+  -- vim.keymap.set("n", "<leader>x", function()
+  --   local line = vim.fn.getline(".")
+  --   vim.cmd("silent lua " .. line)
+  -- end, { noremap = true })
   -- ============ LSP KEYMAPS (LspAttach) ============
   vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
@@ -200,16 +207,57 @@ function M.setup()
     require("conform").format({ async = true, lsp_fallback = true })
   end, { desc = "[L]SP [F]ormat selection" })
 
-  -- ============ PROBLEMS ============
-  map("n", "<leader>pn", function()
-    vim.diagnostic.jump({ count = 1 })
-  end, { desc = "[P]roblem [N]ext" })
+  -- ============ DIAGNOSTICS ============
+  map("n", "<leader>dl", function()
+    telescope.diagnostics({ bufnr = 0 })
+  end, { desc = "[D]iagnostics current buffer" })
 
-  map("n", "<leader>pp", function()
-    vim.diagnostic.jump({ count = -1 })
-  end, { desc = "[P]roblem [P]revious" })
+  map(
+    "n",
+    "<leader>dL",
+    telescope.diagnostics,
+    { desc = "[D]iagnostics [L]ist workspace" }
+  )
 
-  map("n", "<leader>pl", telescope.diagnostics, { desc = "[P]roblems [L]ist" })
+  map("n", "<leader>de", function()
+    telescope.diagnostics({
+      bufnr = 0,
+      severity = vim.diagnostic.severity.ERROR,
+    })
+  end, { desc = "[D]iagnostics [E]rrors current buffer" })
+
+  map("n", "<leader>dE", function()
+    telescope.diagnostics({ severity = vim.diagnostic.severity.ERROR })
+  end, { desc = "[D]iagnostics [E]rrors workspace" })
+
+  -- Additional useful mappings
+  map("n", "<leader>dw", function()
+    telescope.diagnostics({ severity = vim.diagnostic.severity.WARN })
+  end, { desc = "[D]iagnostics [W]arnings workspace" })
+
+  map("n", "<leader>dp", vim.diagnostic.goto_prev, { desc = "Prev diagnostic" })
+  map("n", "<leader>dn", vim.diagnostic.goto_next, { desc = "Next diagnostic" })
+
+  map(
+    "n",
+    "<leader>dd",
+    vim.diagnostic.open_float,
+    { desc = "[D]iagnostic float" }
+  )
+
+  map("n", "<leader>ds", function()
+    vim.diagnostic.show_position_diagnostics()
+  end, { desc = "[D]iagnostic [S]how under cursor" })
+
+  -- map("n", "<leader>pn", function()
+  --   vim.diagnostic.jump({ count = 1 })
+  -- end, { desc = "[P]roblem [N]ext" })
+  --
+  -- map("n", "<leader>pp", function()
+  --   vim.diagnostic.jump({ count = -1 })
+  -- end, { desc = "[P]roblem [P]revious" })
+  --
+  -- map("n", "<leader>pl", telescope.diagnostics, { desc = "[P]roblems [L]ist" })
   -- ============ NAVIGATION (Back/Forward) ============
   map("n", "<leader>gb", "<C-o>zz", { desc = "[G]o [B]ack" })
   map("n", "<leader>gf", "<C-i>zz", { desc = "[G]o [F]orward" })
@@ -249,15 +297,15 @@ function M.setup()
   )
   map(
     "n",
-    "<leader>bx",
+    "<leader>q",
     ":bd<CR>",
-    { silent = true, desc = "[B]uffer [X] Close" }
+    { silent = true, desc = "[B]uffer [Q] Close" }
   )
   map(
     "n",
-    "<leader>bX",
+    "<leader>Q",
     ":bd!<CR>",
-    { silent = true, desc = "[B]uffer [X] Close (force)" }
+    { silent = true, desc = "[B]uffer [Q] Close (force)" }
   )
   map(
     "n",

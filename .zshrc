@@ -412,3 +412,4 @@ prompt_dir() {
 
 export PATH="$HOME/go/bin:$PATH"
 
+source <(fzf --zsh)

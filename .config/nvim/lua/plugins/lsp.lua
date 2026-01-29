@@ -183,7 +183,24 @@ return {
             },
           },
           black = {
-            prepend_args = { "--line-length=" .. line_length },
+            command = "poetry",
+            args = {
+              "run",
+              "black",
+              "--line-length=" .. line_length,
+              "$FILENAME",
+            },
+          },
+          ruff = {
+            command = "poetry",
+            args = {
+              "run",
+              "ruff",
+              "check",
+              "--fix",
+              "--unsafe-fixes",
+              "$FILENAME",
+            },
           },
           prettier = {
             prepend_args = {

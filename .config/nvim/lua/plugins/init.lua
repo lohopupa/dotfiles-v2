@@ -28,4 +28,5 @@ return flatten({
   require("plugins.tmux"), -- Tmux navigation
   require("plugins.db"), -- Database tools
   require("plugins.misc"), -- Misc
+  require("plugins.test"), -- Test file for all kind of plugins to be tested and moved to proper files after
 })
