@@ -142,22 +142,24 @@ return {
         skip_confirm_for_simple_edits = true,
         watch_for_changes = true,
         is_hidden_file = function(name, bufnr)
-          -- Custom logic to check if file matches gitignore patterns
+          local dir = require("oil").get_current_dir(bufnr)
+          if not dir then
+            return false
+          end
           local git_cmd = string.format(
-            "cd %s && git check-ignore '%s' 2>/dev/null",
-            vim.fn.fnamemodify(vim.fn.expand("%"), ":p:h"),
+            "cd %s && git check-ignore -q '%s' 2>/dev/null",
+            vim.fn.shellescape(dir),
             name
           )
-          local result = vim.fn.system(git_cmd)
-          return vim.v.shell_error == 0 -- Hidden if in gitignore
+          vim.fn.system(git_cmd)
+          return vim.v.shell_error == 0
         end,
         view_options = {
           show_hidden = true,
         },
         git = {
-          -- Return true to automatically git add/mv/rm files
           add = function(path)
-            return true
+            return false
           end,
           mv = function(src_path, dest_path)
             return true
@@ -222,6 +224,20 @@ return {
         on_highlights = function(set, palette, opts)
           set("Normal", { fg = palette.ui.default })
           set("ColorColumn", { bg = "#25272D" }) -- Change this hex color to your preference
+
+          -- Search highlighting - using monokai-reversed theme compatible colors
+          set("Search", { bg = "#3E4451", fg = "#ABB2BF", bold = true }) -- Subtle gray background
+          set("IncSearch", { bg = "#E06C75", fg = "#282C34", bold = true }) -- Red accent for current match
+          set("CurSearch", { bg = "#E06C75", fg = "#282C34", bold = true }) -- Current search match
+
+          -- Cursor - using monokai-style accent colors but more subtle
+          set("Cursor", { bg = "#98C379", fg = "#282C34" }) -- Green cursor (monokai green)
+          set("nCursor", { bg = "#98C379", fg = "#282C34" }) -- Normal mode cursor
+          set("vCursor", { bg = "#D19A66", fg = "#282C34" }) -- Visual mode cursor (orange)
+          set("iCursor", { bg = "#61AFEF", fg = "#282C34" }) -- Insert mode cursor (blue)
+
+          -- Visual selection - darker than search
+          set("Visual", { bg = "#3E4451", fg = nil }) -- Consistent with search but darker
         end,
       })
       vim.cmd.colorscheme("bearded")

@@ -283,7 +283,40 @@ tmuks() {
 mdc() {
   mkdir $1 && cd $1
 }
-
+awg-toggle() {
+  local verbose=false
+  local interface="awg"
+  
+  # Parse arguments
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      -v|--verbose)
+        verbose=true
+        shift
+        ;;
+      *)
+        interface="$1"
+        shift
+        ;;
+    esac
+  done
+  
+  if ip link show "$interface" &>/dev/null; then
+    echo "[*] Bringing down $interface..."
+    if $verbose; then
+      awg-quick down "$interface"
+    else
+      awg-quick down "$interface" &>/dev/null
+    fi
+  else
+    echo "[*] Bringing up $interface..."
+    if $verbose; then
+      awg-quick up "$interface"
+    else
+      awg-quick up "$interface" &>/dev/null
+    fi
+  fi
+}
 toggle-vpn() {
   if sudo systemctl is-active --quiet openvpn-client@ufo.service; then
     sudo systemctl stop openvpn-client@ufo.service
@@ -411,5 +444,7 @@ prompt_dir() {
 
 
 export PATH="$HOME/go/bin:$PATH"
+export PATH="$HOME/.local/bin/:$PATH"
 
+# source <(timetrace completoin zsh)
 source <(fzf --zsh)

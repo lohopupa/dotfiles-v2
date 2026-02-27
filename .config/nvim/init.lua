@@ -24,6 +24,7 @@ require("lazy").setup("plugins")
 
 -- ============ LOAD ADDITIONAL MODULES ============
 require("utils") -- Utility functions (case conversion, etc)
+require("autosuggest") -- Utility functions (case conversion, etc)
 require("autocmds").setup() -- Autocommands
 
 -- ============ LOAD KEYMAPS ============

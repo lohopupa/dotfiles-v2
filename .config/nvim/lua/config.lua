@@ -27,6 +27,13 @@ function M.setup()
   vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
   vim.opt.inccommand = "split"
   vim.opt.whichwrap:append("h,l")
+  vim.opt.spell = false
+  vim.opt.spelllang = { "en", "ru" }
+  -- vim.opt.have_nerd_font = true
+  -- Better swap file handling
+  vim.opt.updatetime = 250 -- Faster CursorHold events and swap file writing
+  vim.opt.swapfile = true
+  vim.opt.directory = vim.fn.stdpath("data") .. "/swap//" -- Store swap files in central location
 
   -- ============ CLIPBOARD ============
   -- Schedule clipboard setup to avoid startup issues

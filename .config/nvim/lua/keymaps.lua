@@ -194,6 +194,7 @@ function M.setup()
   )
   -- ============ LSP ACTIONS (Additional) ============
   map("n", "<leader>lh", vim.lsp.buf.hover, { desc = "[L]SP [H]over" })
+  map("n", "<leader>la", vim.lsp.buf.code_action, { desc = "[L]SP [H]over" })
   map(
     "n",
     "<leader>ld",
@@ -523,7 +524,20 @@ function M.setup()
     ":<C-u>lua require('utils').convert_selection(require('utils').to_camel_case)<CR>",
     { desc = "[T]ext [C]amelCase (visual)" }
   )
-
+  map("n", "<leader>cl", function()
+    local file = vim.fn.expand("%")
+    local line = vim.fn.line(".")
+    vim.fn.setreg("+", file .. ":" .. line)
+    vim.notify(file .. ":" .. line .. " copied!")
+  end, { noremap = true, silent = true })
+  -- ============ LINE MOVEMENT ============
+  -- Normal mode - move current line up/down
+  map("n", "<leader>j", ":m .+1<CR>==", { desc = "Move line down" })
+  map("n", "<leader>k", ":m .-2<CR>==", { desc = "Move line up" })
+  
+  -- Visual mode - move selected lines up/down
+  map("v", "<leader>j", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
+  map("v", "<leader>k", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
   -- ============ KULALA (REST CLIENT) ============
   -- HTTP requests and REST API testing
   map("n", "<leader>rs", function()

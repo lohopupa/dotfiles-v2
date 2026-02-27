@@ -59,6 +59,13 @@ tooltip label {
   color: #78dce8;
 }
 
+#language,
+#language.hyprland {
+  padding: 0 10px;
+  color: #78dce8;
+  font-weight: bold;
+}
+
 #pulseaudio {
   color: #fc9867;
 }
@@ -102,7 +109,19 @@ tooltip label {
   padding: 0;
   margin: 0;
 }
+#custom-timetrace {
+  padding: 0 10px;
+  color: #a6da95;
+}
 
+#custom-timetrace.active {
+  background: #24273a;
+  border-radius: 5px;
+}
+
+#custom-timetrace.inactive {
+  color: #6e738d;
+}
 /* @keyframes pulse { */
 /*   0%, */
 /*   100% { */

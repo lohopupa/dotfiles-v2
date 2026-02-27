@@ -9,6 +9,20 @@
     test = !~/.config/git/scripts/commit_with_counter.sh test
     deploy = !~/.config/git/scripts/commit_with_counter.sh deploy
     ci = !~/.config/git/scripts/commit_with_counter.sh ci
+    open = "!f() { \
+        remote=${1:-origin}; \
+        url=$(git remote get-url \"$remote\" 2>/dev/null); \
+        if [ -z \"$url\" ]; then echo \"Remote '$remote' not found.\"; exit 1; fi; \
+        url=$(echo \"$url\" | sed \
+            -e 's|git@\\([^:]*\\):|http://\\1/|' \
+            -e 's|\\.git$||'); \
+        echo \"Opening: $url\"; \
+        case \"$(uname)\" in \
+            Darwin) open \"$url\" ;; \
+            Linux) xdg-open \"$url\" ;; \
+            MINGW*|CYGWIN*|MSYS*) start \"$url\" ;; \
+        esac; \
+    }; f"
     
     # _log = log --graph --oneline --decorate --all
     ; drop = !git add . && git reset --hard HEAD

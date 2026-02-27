@@ -121,6 +121,16 @@ return {
           enable_import_completion = true,
           organize_imports_on_format = true,
         },
+        yamlls = {
+          settings = {
+            yaml = {
+              schemas = {
+                ["https://raw.githubusercontent.com/docker/cli/master/docs/reference/compose_file/compose.json"] = "docker-compose*.{yml,yaml}",
+              },
+              validate = true,
+            },
+          },
+        },
       }
 
       local ensure_installed = vim.tbl_keys(servers or {})
@@ -214,10 +224,12 @@ return {
             command = "dotnet-csharpier",
           },
         },
-        format_on_save = {
-          timeout_ms = 500,
-          lsp_fallback = true,
-        },
+        -- format_on_save = {
+        --   enabled = false,
+        --   timeout_ms = 3000,
+        --   lsp_fallback = true,
+        --   quiet = true, -- Don't show errors if formatting fails
+        -- },
       })
     end,
   },

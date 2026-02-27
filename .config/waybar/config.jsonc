@@ -16,6 +16,12 @@
     "custom/gpu-temp",
     "disk"
   ],
+  "custom/timetrace": {
+    "format": "⏱ {text}",
+    "exec": "~/.config/waybar/scripts/timetrace.sh",
+    "return-type": "json",
+    "interval": 1
+  },
   "custom/recording": {
     "exec": "~/.config/waybar/scripts/recording-indicator.sh",
     "return-type": "json",
@@ -34,11 +40,22 @@
     "spacing": 17
   },
   "hyprland/workspaces": {
-    "format": "{icon}",
-    "on-click": "activate"
+    "all-outputs": true,
+    "format": "{name}",
+    "on-click": "activate",
+    "format-icons": {
+      "1": "1",
+      "2": "2",
+      "11": "L",
+      "12": "R",
+      "name:L": "L",
+      "name:R": "R"
+    }
   },
   "hyprland/language": {
-    "format": "{}"
+    "format": "{}",
+    "format-en": "EN",
+    "format-ru": "RU"
   },
   "mpris": {
     "format": "{player_icon} {title} - {artist}",
