@@ -98,6 +98,7 @@ source $ZSH/oh-my-zsh.sh
 # ========================
 # Aliases
 # ========================
+alias :q="exit"
 alias kat="/usr/bin/cat"
 alias sl=ls
 alias get='wget $(xclip -o)'
@@ -313,6 +314,35 @@ git() {
       command git "$@"
       ;;
   esac
+}
+
+catall() {
+  local dir="${1:-.}"
+  shift 2>/dev/null
+
+  # Default excluded directories
+  local -a default_excludes=(
+    .git
+    node_modules
+    .venv
+    __pycache__
+    dist
+    build
+    .next
+  )
+
+  # Build find arguments for excludes
+  local -a prune_args=()
+
+  for excl in "${default_excludes[@]}" "$@"; do
+    if [[ ${#prune_args[@]} -gt 0 ]]; then
+      prune_args+=(-o)
+    fi
+    prune_args+=(-path "*/${excl}/*" -prune)
+  done
+
+  find "$dir" \( "${prune_args[@]}" \) -o -type f -print0 |
+    xargs -0 cat
 }
 
 tgmsg() {
