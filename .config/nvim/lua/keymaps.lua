@@ -54,7 +54,9 @@ function M.setup()
       lsp_map("grD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
 
       -- Actions
-      lsp_map("grn", vim.lsp.buf.rename, "[R]e[n]ame")
+      vim.keymap.set("n", "grn", function()
+        return ":IncRename " .. vim.fn.expand("<cword>")
+      end, { expr = true, buffer = event.buf, desc = "LSP: [R]e[n]ame" })
       lsp_map(
         "gra",
         vim.lsp.buf.code_action,
@@ -401,30 +403,38 @@ function M.setup()
   end, { desc = "[G]it [C]onflict [P]revious" })
 
   -- ============ MULTI-CURSOR ============
-  map(
-    "n",
-    "mm",
-    "<Plug>(VM-Find-Under)",
-    { desc = "[M]ulti [M]atch: Find next occurrence" }
-  )
-  map(
-    "n",
-    "mj",
-    "<Plug>(VM-Add-Cursor-Down)",
-    { desc = "[M]ulti cursor [J] Add cursor down" }
-  )
-  map(
-    "n",
-    "mk",
-    "<Plug>(VM-Add-Cursor-Up)",
-    { desc = "[M]ulti cursor [K] Add cursor up" }
-  )
-  map(
-    "n",
-    "ma",
-    "*<Plug>(VM-Select-All)",
-    { desc = "[M]ulti cursor [A]ll: Select all occurrences" }
-  )
+  local mc = require("multicursor-nvim")
+
+  map({ "n", "v" }, "mj", function()
+    mc.lineAddCursor(1)
+  end, { desc = "MC: Add cursor down" })
+  map({ "n", "v" }, "mk", function()
+    mc.lineAddCursor(-1)
+  end, { desc = "MC: Add cursor up" })
+  map({ "n", "v" }, "mm", function()
+    mc.matchAddCursor(1)
+  end, { desc = "MC: Match next occurrence" })
+  map({ "n", "v" }, "mM", function()
+    mc.matchAddCursor(-1)
+  end, { desc = "MC: Match prev occurrence" })
+  map({ "n", "v" }, "ma", function()
+    mc.matchAllAddCursors()
+  end, { desc = "MC: Match all occurrences" })
+  map({ "n", "v" }, "mq", function()
+    mc.skipCursor(1)
+  end, { desc = "MC: Skip to next match" })
+  map("v", "mI", mc.insertVisual, { desc = "MC: Insert at start of each line" })
+  map("v", "mA", mc.appendVisual, { desc = "MC: Append at end of each line" })
+
+  map("n", "<Esc>", function()
+    if not mc.cursorsEnabled() then
+      mc.enableCursors()
+    elseif mc.hasCursors() then
+      mc.clearCursors()
+    else
+      vim.cmd("nohlsearch")
+    end
+  end, { desc = "Clear cursors / search highlights" })
   -- ============ EXECUTE LINE ============
   map("n", "<leader>e", function()
     local line = vim.fn.getline(".")
@@ -534,7 +544,7 @@ function M.setup()
   -- Normal mode - move current line up/down
   map("n", "<leader>j", ":m .+1<CR>==", { desc = "Move line down" })
   map("n", "<leader>k", ":m .-2<CR>==", { desc = "Move line up" })
-  
+
   -- Visual mode - move selected lines up/down
   map("v", "<leader>j", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
   map("v", "<leader>k", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
@@ -587,5 +597,51 @@ function M.setup()
   map("n", "<leader>rb", function()
     require("kulala").scratchpad()
   end, { desc = "[R]EST scratchpad [B]uffer" })
+
+  -- ============ FLASH ============
+  map({ "n", "x", "o" }, "s", function()
+    require("flash").jump()
+  end, { desc = "Flash: Jump" })
+
+  map({ "n", "x", "o" }, "S", function()
+    require("flash").treesitter()
+  end, { desc = "Flash: Treesitter jump" })
+
+  -- ============ TROUBLE ============
+  map(
+    "n",
+    "<leader>xx",
+    "<cmd>Trouble diagnostics toggle<CR>",
+    { desc = "Trouble: Workspace diagnostics" }
+  )
+  map(
+    "n",
+    "<leader>xb",
+    "<cmd>Trouble diagnostics toggle filter.buf=0<CR>",
+    { desc = "Trouble: Buffer diagnostics" }
+  )
+  map(
+    "n",
+    "<leader>xs",
+    "<cmd>Trouble symbols toggle<CR>",
+    { desc = "Trouble: Symbols" }
+  )
+  map(
+    "n",
+    "<leader>xl",
+    "<cmd>Trouble loclist toggle<CR>",
+    { desc = "Trouble: Location list" }
+  )
+  map(
+    "n",
+    "<leader>xq",
+    "<cmd>Trouble qflist toggle<CR>",
+    { desc = "Trouble: Quickfix list" }
+  )
+
+  -- ============ NEOGEN ============
+  map("n", "<leader>ng", function()
+    require("neogen").generate()
+  end, { desc = "Neogen: Generate docstring" })
 end
 return M

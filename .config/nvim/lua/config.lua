@@ -15,7 +15,7 @@ function M.setup()
   vim.opt.number = true
   vim.opt.relativenumber = true
   vim.opt.expandtab = true
-  vim.opt.shiftwidth = 2
+  vim.opt.shiftwidth = 4
   vim.opt.tabstop = 2
   vim.opt.ignorecase = true
   vim.opt.smartcase = true
@@ -29,6 +29,8 @@ function M.setup()
   vim.opt.whichwrap:append("h,l")
   vim.opt.spell = false
   vim.opt.spelllang = { "en", "ru" }
+  vim.opt.exrc = true
+  vim.opt.secure = true
   -- vim.opt.have_nerd_font = true
   -- Better swap file handling
   vim.opt.updatetime = 250 -- Faster CursorHold events and swap file writing

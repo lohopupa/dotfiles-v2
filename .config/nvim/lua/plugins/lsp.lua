@@ -193,24 +193,25 @@ return {
             },
           },
           black = {
-            command = "poetry",
+            command = "black",
             args = {
-              "run",
-              "black",
               "--line-length=" .. line_length,
-              "$FILENAME",
+              "--quiet",
+              "-",
             },
+            stdin = true,
           },
           ruff = {
-            command = "poetry",
+            command = "ruff",
             args = {
-              "run",
-              "ruff",
               "check",
               "--fix",
               "--unsafe-fixes",
+              "--stdin-filename",
               "$FILENAME",
+              "-",
             },
+            stdin = true,
           },
           prettier = {
             prepend_args = {
@@ -231,6 +232,12 @@ return {
         --   quiet = true, -- Don't show errors if formatting fails
         -- },
       })
+    end,
+  },
+  {
+    "smjonas/inc-rename.nvim",
+    config = function()
+      require("inc_rename").setup()
     end,
   },
 }

@@ -129,6 +129,10 @@ return {
         { "N", desc = "Prev search (centered)" },
         { "*", desc = "Search word (centered)" },
         { "#", desc = "Search word back (centered)" },
+
+
+        { "<leader>x", group = "Trouble" },
+        { "<leader>n", group = "Neogen" },
       })
     end,
   },

@@ -83,6 +83,23 @@ function M.setup()
     { "FocusGained", "BufEnter" },
     { command = "silent! checktime" }
   )
+  -- ============ AUTO VENV ACTIVATION ============
+  vim.api.nvim_create_autocmd({ "VimEnter", "DirChanged" }, {
+    callback = function()
+      local cwd = vim.fn.getcwd()
+      local venv_path = cwd .. "/.venv"
+
+      if vim.fn.isdirectory(venv_path) == 1 then
+        vim.env.VIRTUAL_ENV = venv_path
+        vim.env.PATH = venv_path .. "/bin:" .. vim.env.PATH
+
+        -- tell python lsp to use this venv
+        vim.g.python3_host_prog = venv_path .. "/bin/python"
+
+        vim.notify("venv activated: " .. venv_path, vim.log.levels.INFO)
+      end
+    end,
+  })
 end
 
 return M
