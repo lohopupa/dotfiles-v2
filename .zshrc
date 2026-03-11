@@ -107,7 +107,6 @@ alias ff='find . -type f -iname'
 alias grepv='grep -Pn --vimgrep'
 alias vim='nvim'
 alias nano='nvim'
-alias rc='rcode'
 alias cod='nvim'
 alias code='nvim'
 alias games="sudo efibootmgr -n 0001 && reboot"
@@ -237,48 +236,6 @@ next-int() {
 reset-int() {
   echo 0 > "$INT_PATH"
 }
-
-tmuks() {
-  dir_name=$(basename "$PWD")
-  session_name="$dir_name"
-
-  tmux has-session -t "$session_name" 2>/dev/null
-  if [ $? -eq 0 ]; then
-    tmux attach -t "$session_name"
-    return
-  fi
-
-  tmux new-session -d -s "$session_name" -n docker
-  tmux new-window -t "$session_name" -n shell
-
-  [ -d backend ] && tmux new-window -t "$session_name" -n backend -c backend
-
-  tmux select-window -t "$session_name":docker
-  tmux attach -t "$session_name"
-}
-
-
-# Moved to /home/lohopupa/dev/rcode-python/main.py
-#    probably need to add it here?
-
-# rcode() {
-#   local entity="folder"
-#   while getopts "f" opt; do
-#     case $opt in
-#     f) entity="file" ;;
-#     esac
-#   done
-
-#   echo "select value from ItemTable where key like '%recent%';" |
-#     sqlite3 ~/.config/Code/User/globalStorage/state.vscdb |
-#     jq ".entries[] | select(.${entity}Uri != null) | .${entity}Uri" |
-#     fzf | xargs -I {} code --${entity}-uri {}
-# }
-
-
-# md() {
-#   mkdir -p "$@"
-# }
 
 mdc() {
   mkdir $1 && cd $1
