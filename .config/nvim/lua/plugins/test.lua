@@ -1,30 +1,23 @@
 return {
-  {
-    "3rd/time-tracker.nvim",
-    dependencies = {
-      "3rd/sqlite.nvim",
-    },
-    event = "VeryLazy",
-    config = function()
-      require("time-tracker").setup({
-        data_file = vim.fn.stdpath("data") .. "/time-tracker.db",
-        tracking_timeout_seconds = 5 * 60,
-      })
-    end,
-  },
-  {
-    "ptdewey/pendulum-nvim",
-    config = function()
-      require("pendulum").setup({
-        log_file = vim.env.HOME .. "/pendulum-log.csv",
-        timeout_len = 180,
-        timer_len = 120,
-        gen_reports = true,
-        top_n = 5,
-        hours_n = 10,
-        time_format = "12h",
-        time_zone = "UTC",
-      })
-    end,
-  },
+-- {
+--   'jacob411/Ollama-Copilot',
+--   opts = {
+--     model_name = "qwen2.5-coder:7b",
+--     python_command = "/home/lohopupa/.venvs/nvim-ollama-copilot/bin/python",
+--     ollama_url = "http://lab.lab:11434", -- URL for Ollama server, Leave blank to use default local instance.
+--     url = "http://lab.lab:11434", -- URL for Ollama server, Leave blank to use default local instance.
+--     stream_suggestion = true,
+--     filetypes = {'python', 'lua','vim', "markdown"},
+--     capabilities = nil, -- LSP capabilities, auto-detected if not provided
+--     ollama_model_opts = {
+--         num_predict = 40,
+--         temperature = 0.1,
+--     },
+--     keymaps = {
+--         suggestion = '<leader>os',
+--         reject = '<leader>or',
+--         insert_accept = '<Tab>',
+--     },
+-- }
+-- },
 }
