@@ -378,33 +378,33 @@ function M.setup()
   -- mM renamed to mN for consistency with mn
   local mc = require("multicursor-nvim")
 
-  map({ "n", "v" }, "<leader>mj", function()
+  map({ "n", "v" }, "mj", function()
     mc.lineAddCursor(1)
   end, { desc = "MC: Add cursor down" })
-  map({ "n", "v" }, "<leader>mk", function()
+  map({ "n", "v" }, "mk", function()
     mc.lineAddCursor(-1)
   end, { desc = "MC: Add cursor up" })
-  map({ "n", "v" }, "<leader>mn", function()
+  map({ "n", "v" }, "mn", function()
     mc.matchAddCursor(1)
   end, { desc = "MC: Match next occurrence" })
-  map({ "n", "v" }, "<leader>mN", function()
+  map({ "n", "v" }, "mN", function()
     mc.matchAddCursor(-1)
   end, { desc = "MC: Match prev occurrence" })
-  map({ "n", "v" }, "<leader>ma", function()
+  map({ "n", "v" }, "ma", function()
     mc.matchAllAddCursors()
   end, { desc = "MC: Match all occurrences" })
-  map({ "n", "v" }, "<leader>ms", function()
+  map({ "n", "v" }, "ms", function()
     mc.skipCursor(1)
   end, { desc = "MC: Skip to next match" })
   map(
     "v",
-    "<leader>mi",
+    "mi",
     mc.insertVisual,
     { desc = "MC: Insert at start of each line" }
   )
   map(
     "v",
-    "<leader>mA",
+    "mA",
     mc.appendVisual,
     { desc = "MC: Append at end of each line" }
   )

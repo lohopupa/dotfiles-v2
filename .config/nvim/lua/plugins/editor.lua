@@ -27,6 +27,12 @@ return {
     "echasnovski/mini.nvim",
     config = function()
       require("mini.trailspace").setup()
+      require("mini.align").setup({
+        mappings = {
+          start = "<leader>a",
+          start_with_preview = "<leader>A",
+        },
+      })
       require("mini.ai").setup({ n_lines = 500 })
       require("mini.surround").setup()
       local statusline = require("mini.statusline")
@@ -94,8 +100,8 @@ return {
     "folke/trouble.nvim",
     dependencies = { "nvim-tree/nvim-web-devicons" },
     opts = {
-        position = "right",
-        width = 50,
+      position = "right",
+      width = 50,
     },
   },
 

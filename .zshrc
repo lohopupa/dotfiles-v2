@@ -5,7 +5,7 @@ export ZSH="$HOME/.oh-my-zsh"
 export EDITOR=nvim
 ZSH_THEME=""  # Disable Oh My Zsh theme to use Pure
 export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
-
+export OLLAMA_HOST=lab.lab
 # ========================
 # Monokai Reversed Colors
 # ========================
