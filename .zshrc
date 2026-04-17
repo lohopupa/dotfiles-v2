@@ -128,7 +128,6 @@ for script in ~/scripts/*.sh; do
 done
 
 
-
 # ========================
 # Ubuntu lab
 # ========================
@@ -316,6 +315,28 @@ git() {
   esac
 }
 
+
+find-venv() {
+    local dir="${1:-$PWD}"
+    while [[ "$dir" != "/" ]]; do
+        if [[ -d "$dir/.venv" ]]; then
+            echo "$dir/.venv"
+            return 0
+        fi
+        dir="$(dirname "$dir")"
+    done
+    echo "No .venv found" >&2
+    return 1
+}
+
+activate-venv() {
+    local venv
+    venv="$(find-venv "$@")" || return 1
+    # shellcheck disable=SC1091
+    source "$venv/bin/activate"
+    echo "Activated $venv"
+}
+
 catall() {
   local dir="${1:-.}"
   shift 2>/dev/null
@@ -435,3 +456,10 @@ export PATH="$HOME/.local/bin/:$PATH"
 
 # source <(timetrace completoin zsh)
 source <(fzf --zsh)
+eval "$(notes completion zsh)"
+
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/home/lohopupa/.lmstudio/bin"
+# End of LM Studio CLI section
+

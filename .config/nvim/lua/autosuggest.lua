@@ -1,6 +1,6 @@
 local M = {}
 -- Config
-local MODEL = "qwen2.5-coder:7b"
+local MODEL = "gemma4:e4b"
 local OLLAMA_URL = "http://lab.lab:11434/api/generate"
 local DEBOUNCE_MS = 50
 local MIN_TRIGGER_LEN = 2
@@ -12,7 +12,7 @@ local ns_id = vim.api.nvim_create_namespace("ollama_suggest")
 local current_suggestion = ""
 local debounce_timer = nil
 local active_job = nil
-local auto_enabled = true
+local auto_enabled = false
 
 local function log_entry(entry)
   local line = vim.fn.json_encode(entry) .. "\n"
