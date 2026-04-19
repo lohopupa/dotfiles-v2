@@ -2,5 +2,8 @@
 \.gitignore
 ^README.*
 setup.sh
+layout.sh
+startup.sh
 pkglist.txt
+scripts/
 crap/
