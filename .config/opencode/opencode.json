@@ -13,8 +13,9 @@
   },
   "plugin": [
     "opencode-helicone-session",
-    "opencode-notificator",
-    "opencode-dynamic-context-pruning"
+    "@mohak34/opencode-notifier@latest",
+    "@tuanhung303/opencode-acp@latest",
+    "@tarquinen/opencode-dcp@latest"
   ],
   "provider": {
     "lmstudio": {
