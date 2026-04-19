@@ -1,0 +1,29 @@
+[global]
+monitor = -1
+font = JetBrainsMono Nerd Font 12
+geometry = "350x80-15-15"
+separator-color = #4c526bff
+border-width = 1
+spacing = 10
+corner-radius = 5
+timeout = 8
+
+[low]
+background = "#1a1e26cc"
+foreground = "#c6cad7"
+frame-color = #4c526b
+
+[normal]
+background = "#12141acc"
+foreground = "#c6cad7"
+frame-color = #4c526b
+
+[urgent]
+background = "#12141acc"
+foreground = "#fc6a67"
+frame-color = #fc6a67
+
+[ignore]
+background = "#12141acc"
+foreground = "#6e738d"
+frame-color = #4c526b
