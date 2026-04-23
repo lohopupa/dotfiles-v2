@@ -1,17 +1,15 @@
 -- ============================================================================
--- Neovim Configuration Settings
+-- Global Configuration
 -- ============================================================================
 
 local M = {}
 
--- ============ GLOBAL CONSTANTS ============
 M.line_length = 80
 
 function M.setup()
-  -- Leader key (MUST be before plugin loading)
   vim.g.mapleader = " "
 
-  -- ============ GENERAL SETTINGS ============
+  -- ============ GENERAL ============
   vim.opt.number = true
   vim.opt.relativenumber = true
   vim.opt.expandtab = true
@@ -31,14 +29,11 @@ function M.setup()
   vim.opt.spelllang = { "en", "ru" }
   vim.opt.exrc = true
   vim.opt.secure = true
-  -- vim.opt.have_nerd_font = true
-  -- Better swap file handling
-  vim.opt.updatetime = 250 -- Faster CursorHold events and swap file writing
+  vim.opt.updatetime = 250
   vim.opt.swapfile = true
-  vim.opt.directory = vim.fn.stdpath("data") .. "/swap//" -- Store swap files in central location
+  vim.opt.directory = vim.fn.stdpath("data") .. "/swap//"
 
-  -- ============ CLIPBOARD ============
-  -- Schedule clipboard setup to avoid startup issues
+  -- Clipboard (deferred to avoid startup issues)
   vim.schedule(function()
     vim.opt.clipboard = "unnamedplus"
   end)

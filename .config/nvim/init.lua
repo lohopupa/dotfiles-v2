@@ -1,7 +1,7 @@
--- ============ LOAD CONFIGURATION ============
+-- ============================================================================
+-- Neovim init - loads lua/ dir and runs config
+-- ============================================================================
+
+-- Neovim auto-adds ~/.config/nvim/ to rtp, so lua/ is auto-autoloaded
 require("config").setup()
-require("plugins") -- Utility functions (case conversion, etc)
-require("utils") -- Utility functions (case conversion, etc)
-require("autosuggest") -- Utility functions (case conversion, etc)
-require("autocmds").setup() -- Autocommands
-require("keymaps").setup()
+require("plugins")

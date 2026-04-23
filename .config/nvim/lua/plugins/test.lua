@@ -1,1 +1,0 @@
--- Test file for all kind of plugins to be tested and moved to proper files after

@@ -8,8 +8,6 @@ vim.pack.add({
     { src = "https://github.com/refractalize/oil-git-status.nvim" },
 })
 
-vim.api.nvim_set_keymap("n", "<leader>gg", "<cmd>LazyGit<cr>", { noremap = true, silent = true })
-
 require("gitsigns").setup()
 require("conflict-marker").setup({
     highlights = true,

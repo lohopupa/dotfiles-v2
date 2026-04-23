@@ -1,4 +1,8 @@
--- ============ LOAD CONFIGURATION ============
+-- ============================================================================
+-- Plugin Loading
+-- ============================================================================
+
+-- ============ LOAD CONFIG ============
 require("config").setup()
 
 -- ============ LOAD PLUGINS ============
@@ -7,18 +11,15 @@ require("plugins.lsp")
 require("plugins.editor")
 require("plugins.ui")
 require("plugins.telescope")
-require("plugins.opencode")
+require("plugins.ai")
 require("plugins.misc")
 
 -- ============ LOAD UTILS ============
-require("utils")
-require("autosuggest")
-require("autocmds").setup()
+require("utils.case_convert")
+
+-- ============ LOAD AUTOCOMMANDS ============
+require("core.autocmds").setup()
 
 -- ============ LOAD KEYMAPS ============
-vim.api.nvim_create_autocmd("User", {
-    pattern = "VeryLazy",
-    callback = function()
-        require("keymaps").setup()
-    end,
-})
+require("core.keymaps").setup()
+require("core.keymaps").which_key()
