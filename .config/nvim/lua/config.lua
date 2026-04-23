@@ -8,7 +8,7 @@ local M = {}
 M.line_length = 80
 
 function M.setup()
-  -- Leader key (MUST be before lazy.setup)
+  -- Leader key (MUST be before plugin loading)
   vim.g.mapleader = " "
 
   -- ============ GENERAL SETTINGS ============
