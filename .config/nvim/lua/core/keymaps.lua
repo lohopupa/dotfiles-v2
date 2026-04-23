@@ -233,6 +233,36 @@ function M.setup()
   end, { noremap = true, desc = "Accept suggestion" })
 
   -- ============ LSP KEYMAPS (buffer-local) ============
+  local oc = require("opencode.api")
+
+  map("n", "<leader>og", function() oc.toggle() end, { desc = "[O]pencode toggle" })
+  map("n", "<leader>oi", function() oc.open_input() end, { desc = "[O]pencode [I]nput window" })
+  map("n", "<leader>oI", function() oc.open_input_new_session() end, { desc = "[O]pencode new session input" })
+  map("n", "<leader>oo", function() oc.open_output() end, { desc = "[O]pencode [O]utput window" })
+  map("n", "<leader>ot", function() oc.toggle_focus() end, { desc = "[O]pencode toggle focus" })
+  map("n", "<leader>oT", function() oc.timeline() end, { desc = "[O]pencode [T]imeline" })
+  map("n", "<leader>oq", function() oc.close() end, { desc = "[O]pencode [Q]uit/close UI" })
+  map("n", "<leader>os", function() oc.select_session() end, { desc = "[O]pencode select session" })
+  map("n", "<leader>oR", function() vim.cmd("Opencode session rename") end, { desc = "[O]pencode rename session" })
+  map("n", "<leader>op", function() oc.configure_provider() end, { desc = "[O]pencode configure provider" })
+  map("n", "<leader>oV", function() oc.configure_variant() end, { desc = "[O]pencode configure variant" })
+  map({ "v", "n" }, "<leader>oy", function(opts) oc.add_visual_selection(opts or {}) end, { desc = "[O]pencode add selection" })
+  map({ "v", "n" }, "<leader>oY", function(opts) oc.add_visual_selection_inline(opts or {}) end, { desc = "[O]pencode inline selection" })
+  map("n", "<leader>oz", function() oc.toggle_zoom() end, { desc = "[O]pencode toggle zoom" })
+  map("n", "<leader>ov", function() oc.paste_image() end, { desc = "[O]pencode paste image" })
+  map("n", "<leader>od", function() oc.diff_open() end, { desc = "[O]pencode diff open" })
+  map("n", "<leader>o]", function() oc.diff_next() end, { desc = "[O]pencode diff next" })
+  map("n", "<leader>o[", function() oc.diff_prev() end, { desc = "[O]pencode diff prev" })
+  map("n", "<leader>oc", function() oc.diff_close() end, { desc = "[O]pencode diff close" })
+  map("n", "<leader>ora", function() oc.diff_revert_all_last_prompt() end, { desc = "[O]pencode revert all (prompt)" })
+  map("n", "<leader>ort", function() oc.diff_revert_this_last_prompt() end, { desc = "[O]pencode revert this (prompt)" })
+  map("n", "<leader>orA", function() oc.diff_revert_all_session() end, { desc = "[O]pencode revert all (session)" })
+  map("n", "<leader>orT", function() oc.diff_revert_this_session() end, { desc = "[O]pencode revert this (session)" })
+  map("n", "<leader>ox", function() oc.swap_position() end, { desc = "[O]pencode swap position" })
+  map("n", "<leader>ott", function() oc.toggle_tool_output() end, { desc = "[O]pencode toggle tool output" })
+  map("n", "<leader>otr", function() oc.toggle_reasoning_output() end, { desc = "[O]pencode toggle reasoning output" })
+  map({ "n", "x" }, "<leader>o/", function() oc.quick_chat() end, { desc = "[O]pencode quick chat" })
+
   vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("keymaps-lsp", { clear = true }),
     callback = function(event)
@@ -366,6 +396,34 @@ function M.which_key()
     { "gra",        desc = "Code action" },
     { "gO",         desc = "Document symbols" },
     { "gW",         desc = "Workspace symbols" },
+    { "<leader>o",  group = "Opencode" },
+    { "<leader>og",  desc = "Toggle opencode" },
+    { "<leader>oi",  desc = "Opencode input" },
+    { "<leader>oI",  desc = "Opencode new session" },
+    { "<leader>oo",  desc = "Opencode output" },
+    { "<leader>ot",  desc = "Toggle focus" },
+    { "<leader>oT",  desc = "Timeline" },
+    { "<leader>oq",  desc = "Close UI" },
+    { "<leader>os",  desc = "Select session" },
+    { "<leader>oR",  desc = "Rename session" },
+    { "<leader>op",  desc = "Configure provider" },
+    { "<leader>oV",  desc = "Configure variant" },
+    { "<leader>oy",  desc = "Add selection" },
+    { "<leader>oY",  desc = "Inline selection" },
+    { "<leader>oz",  desc = "Toggle zoom" },
+    { "<leader>ov",  desc = "Paste image" },
+    { "<leader>od",  desc = "Diff open" },
+    { "<leader>o]",  desc = "Diff next" },
+    { "<leader>o[",  desc = "Diff prev" },
+    { "<leader>oc",  desc = "Diff close" },
+    { "<leader>ora", desc = "Revert all (prompt)" },
+    { "<leader>ort", desc = "Revert this (prompt)" },
+    { "<leader>orA", desc = "Revert all (session)" },
+    { "<leader>orT", desc = "Revert this (session)" },
+    { "<leader>ox",  desc = "Swap position" },
+    { "<leader>ott", desc = "Toggle tool output" },
+    { "<leader>otr", desc = "Toggle reasoning output" },
+    { "<leader>o/",  desc = "Quick chat" },
     { "<Tab>",      desc = "Next buffer" },
     { "<S-Tab>",    desc = "Prev buffer" },
     { "n",          desc = "Next search (centered)" },
