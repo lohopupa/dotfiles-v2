@@ -29,12 +29,17 @@ Files in `.stow-local-ignore` are **never** symlinked. To override: `stow --over
 
 ## Neovim (`~/.config/nvim/`)
 
-- Plugin manager: lazy.nvim
-- Plugin categories live in `.config/nvim/lua/plugins/` (telescope, lsp, editor, ui, git, completion, tmux, db, misc, test)
-- Main entry: `require("config").setup()` → `require("lazy").setup("plugins")`
-- Keymaps loaded on `VeryLazy` via `require("keymaps").setup()`
-- Opencode plugin: `sudo-tee/opencode.nvim` with `<leader>o` prefix
+- Plugin manager: `vim.pack.add()` (migrated from lazy.nvim)
+- Plugins loaded via modular category files in `lua/plugins/` (git, lsp, editor, ui, telescope, ai, misc)
+- Entry point: `lua/config.lua` (global settings) → `lua/plugins/init.lua` (loads all plugin modules) → `lua/core/autocmds.lua` (autocommands) → `lua/core/keymaps.lua` (keymaps)
 - Leader key: space
+- Opencode plugin: `sudo-tee/opencode.nvim` with `<leader>o` prefix
+- Keymap file: `lua/core/keymaps.lua` — all keymaps are defined there with `[Group] [Key]: [Description]` convention
+- Keymap lookup: grep `desc =` in `lua/core/keymaps.lua` for full reference
+- Autocomplete: `blink.cmp` + `LuaSnip` + lazydev (config in `lua/plugins/lsp.lua`)
+- Formatter: `conform.nvim` (config in `lua/plugins/lsp.lua`)
+- Ollama autosuggest: `:Autosuggest enable|disable|toggle` — model `gemma4:e4b4` at `http://lab.lab:11434` (config in `lua/core/autocmds.lua`)
+- Python venv: auto-activated on `VimEnter`/`DirChanged` if `.venv` exists (config in `lua/core/autocmds.lua`)
 
 ## Git
 
@@ -58,3 +63,5 @@ Files in `.stow-local-ignore` are **never** symlinked. To override: `stow --over
 ## Opencode Config
 
 `~/.config/opencode/opencode.json` — model: `lab/qwen3.6-35b-a3b`, LM Studio on `lab.lab:1234`
+- Agent variants: `thinking` (default, enables thinking) and `instant` (no thinking)
+- Subagent configs: code-reviewer, security-auditor, docs-writer, test-engineer
