@@ -458,7 +458,7 @@ export PATH="$HOME/.local/bin/:$PATH"
 source <(fzf --zsh)
 eval "$(notes completion zsh)"
 
-
+export OPENCODE_ENABLE_EXA=1
 # Added by LM Studio CLI (lms)
 export PATH="$PATH:/home/lohopupa/.lmstudio/bin"
 # End of LM Studio CLI section
