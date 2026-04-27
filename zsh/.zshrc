@@ -98,6 +98,8 @@ source $ZSH/oh-my-zsh.sh
 # ========================
 # Aliases
 # ========================
+alias ssh="kitten ssh"
+alias copy="kitten clipboard"
 alias :q="exit"
 alias kat="/usr/bin/cat"
 alias sl=ls
@@ -182,7 +184,7 @@ check_missing_tools() {
 create_alias_if_exists "python" "py" "python"
 create_alias_if_exists "python3" "pyserver" "python3 -m http.server"
 create_alias_if_exists "git" "clone" 'git clone --depth=1 $(xclip -o)'
-create_alias_if_exists "wl-copy" "copy" 'wl-copy'
+# create_alias_if_exists "wl-copy" "copy" 'wl-copy'
 create_alias_if_exists "xclip" "past" 'xclip -selection clipboard -o'
 create_alias_if_exists "bat" "cat" "bat"
 create_alias_if_exists "eza" "ls" "eza --color=auto"

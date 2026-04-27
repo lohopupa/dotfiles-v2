@@ -1,5 +1,5 @@
 vim.pack.add({
-    { src = "https://github.com/saghen/blink.cmp.git", version = "1.*" },
+    { src = "https://github.com/saghen/blink.cmp.git"},
     { src = "https://github.com/L3MON4D3/LuaSnip.git", version = "2.*" },
     { src = "https://github.com/folke/lazydev.nvim.git" },
     { src = "https://github.com/neovim/nvim-lspconfig.git" },

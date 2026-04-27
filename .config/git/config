@@ -38,6 +38,10 @@
     ; sp = stash pop
     ; sd = stash drop
 
+[hook "gitleaks"]
+  event = pre-commit
+  command = gitleaks git --pre-commit --staged -v
+
 [status]
     branch = true
     showStash = true
