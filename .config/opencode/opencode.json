@@ -20,6 +20,10 @@
     }
   },
   "plugin": [
+    "opencode-mem",
+    "opencode-rules@latest",
+    "opencode-mcp-tool-search",
+    "@josxa/opencode-pty",
     "opencode-helicone-session",
     "@mohak34/opencode-notifier@latest",
     "@tuanhung303/opencode-acp@latest",
