@@ -38,14 +38,14 @@
   "provider": {
     "lab": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "LM studio",
+      "name": "Lab",
       "options": {
         "baseURL": "http://lab.lab:1234/v1",
         "apiKey": "lm-studio"
       },
       "models": {
         "qwen3.6-35b": {
-          "name": "Qwen3.6 (2b)",
+          "name": "Dumbass",
           "attachment": true,
           "variants": {
             "thinking": {
