@@ -43,7 +43,7 @@ done
 echo ""
 echo "==> Linking home files"
 
-ZSHRC="$DOTFILES/zsh/zshrc.$(hostname)"
+ZSHRC="$DOTFILES/zsh/zshrc.$(hostname).zsh"
 
 if [[ -f "$ZSHRC" ]]; then
   link "$ZSHRC" "$HOME/.zshrc"
