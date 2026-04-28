@@ -124,8 +124,8 @@ DOCKER_PSS=('--format' "table {{.ID}}\\t{{.Status}}\\t{{.Names}}\\t{{.Ports}}")
 # ========================
 # External Scripts
 # ========================
-source ~/.grc.zsh
-for script in ~/scripts/*.sh; do
+source ~/dotfiles/zsh/grc-zsh/.grc.zsh
+for script in ~/dotfiles/zsh/scripts/*.sh; do
   source "$script"
 done
 
@@ -455,13 +455,10 @@ prompt_dir() {
 
 export PATH="$HOME/go/bin:$PATH"
 export PATH="$HOME/.local/bin/:$PATH"
+export PATH="$HOME/dotfiles/bin/:$PATH"
 
 # source <(timetrace completoin zsh)
 source <(fzf --zsh)
-eval "$(notes completion zsh)"
 
 export OPENCODE_ENABLE_EXA=1
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/home/lohopupa/.lmstudio/bin"
-# End of LM Studio CLI section
 
