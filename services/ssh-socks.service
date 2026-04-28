@@ -1,0 +1,16 @@
+[Unit]
+Description=SSH SOCKS Proxy to ufo
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lohopupa
+ExecStart=/usr/bin/ssh -D 0.0.0.0:6969 -N -v -i /home/lohopupa/.ssh/vps/ufo root@vpn.lhpa.ru
+Environment="ServerAliveInterval=60"
+Environment="ServerAliveCountMax=3"
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
