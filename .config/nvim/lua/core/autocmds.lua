@@ -25,6 +25,11 @@ local M = {}
 function M.setup()
   local insert_layout = get_current_layout()
 
+  vim.api.nvim_create_autocmd("FileType", {
+    callback = function()
+      pcall(vim.treesitter.start)
+    end,
+  })
   -- ============ HIGHLIGHT ON YANK ============
   vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight yanked text",

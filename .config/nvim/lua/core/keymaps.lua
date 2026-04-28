@@ -71,6 +71,7 @@ function M.setup()
   map("n", "<leader>bn", ":BufferLineCycleNext<CR>", { desc = "[B]uffer [N]ext" })
   map("n", "<leader>bp", ":BufferLineCyclePrev<CR>", { desc = "[B]uffer [P]rev" })
   map("n", "<leader>q", ":bd<CR>", { desc = "[B]uffer [Q]uit" })
+  map("n", "<leader>p", "\"_dP", { desc = "[B]uffer [Q]uit" })
   map("n", "<leader>Q", ":bd!<CR>", { desc = "[B]uffer [Q]uit (force)" })
   map("n", "<leader>be", ":enew<CR>", { desc = "[B]uffer [N]ew empty" })
   map("n", "<Tab>", ":BufferLineCycleNext<CR>", { desc = "Next buffer" })
@@ -331,7 +332,7 @@ function M.which_key()
     { "<leader>g",  group = "Git" },
     { "<leader>s",  group = "Search" },
     { "<leader>l",  group = "LSP" },
-    { "<leader>p",  group = "Problems" },
+    { "<leader>p",  group = "Better paste" },
     { "<leader>m",  group = "Marks/Bookmarks" },
     { "<leader>b",  group = "Buffers" },
     { "<leader>t",  group = "Transform" },
@@ -369,7 +370,6 @@ function M.which_key()
     { "<leader>gck",  desc = "Prev conflict" },
     { "]x",          desc = "Next conflict" },
     { "[x",         desc = "Prev conflict" },
-    { "<leader>pl", desc = "Problems list" },
     { "<leader>ha", desc = "Add bookmark" },
     { "<leader>hl", desc = "List bookmarks" },
     { "<leader>bn", desc = "Next buffer" },

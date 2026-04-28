@@ -13,6 +13,7 @@ require("plugins.ui")
 require("plugins.telescope")
 require("plugins.ai")
 require("plugins.misc")
+require("plugins.test")
 
 -- ============ LOAD UTILS ============
 require("utils.case_convert")

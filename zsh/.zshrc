@@ -98,7 +98,7 @@ source $ZSH/oh-my-zsh.sh
 # ========================
 # Aliases
 # ========================
-alias ssh="kitten ssh"
+alias ssk="kitten ssh"
 alias copy="kitten clipboard"
 alias :q="exit"
 alias kat="/usr/bin/cat"

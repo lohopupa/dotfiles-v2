@@ -1,7 +1,7 @@
 vim.pack.add({
     { src = "https://github.com/jake-stewart/multicursor.nvim.git", branch = "1.0" },
     { src = "https://github.com/yochem/jq-playground.nvim.git" },
-    { src = "https://github.com/nvim-treesitter/nvim-treesitter.git" },
+    { src = "https://github.com/nvim-treesitter/nvim-treesitter.git", branch = "main" },
     { src = "https://github.com/ThePrimeagen/harpoon.git", branch = "harpoon2", name = "harpoon" },
     { src = "https://github.com/echasnovski/mini.nvim.git" },
     { src = "https://github.com/jiaoshijie/undotree.git" },
@@ -12,7 +12,7 @@ vim.pack.add({
 require("multicursor-nvim").setup()
 
 require("nvim-treesitter").setup({
-    ensure_installed = { "python" },
+    ensure_installed = { "python", "go", "javascript" },
     highlight = { enable = true },
 })
 
