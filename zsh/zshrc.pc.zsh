@@ -73,9 +73,9 @@ prompt pure
 # Secrets
 # ========================
 
-# if [ -e "~/.secrets.sh" ]; then
-source ~/.secrets.sh
-# fi
+if [ -e "~/.secrets.sh" ]; then
+  source ~/.secrets.sh
+fi
 
 
 # ========================
