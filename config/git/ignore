@@ -1,0 +1,3 @@
+docker-compose-file
+**/.claude/settings.local.json
+.nvim.lua
