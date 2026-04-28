@@ -17,6 +17,12 @@
         "YOUGILE_API_KEY": "1ytB9yd7to6YJhATkNP6c7TStq3GVYIoGh+Vu6qED-fdC96zMEhIx8tda3+gS3Fq"
       },
       "type": "local"
+    },
+    "telegram": {
+      "type": "remote",
+      "url": "http://10.11.11.100:3696/sse",
+      "enabled": false,
+      "oauth": false
     }
   },
   "plugin": [

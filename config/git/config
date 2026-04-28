@@ -73,8 +73,6 @@
 
 [url "git@git.lab:"]
     insteadOf = "homelab"
-[core]
-    excludesfile = /home/lohopupa/.gitignore_global
 [filter "lfs"]
     process = git-lfs filter-process
     required = true
