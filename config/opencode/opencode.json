@@ -13,7 +13,6 @@
     "yougile": {
       "command": ["npx", "-y", "@nebelov/yougile-mcp"],
       "enabled": false,
-      "environment": {}
       "type": "local"
     },
     "telegram": {
