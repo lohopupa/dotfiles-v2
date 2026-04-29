@@ -33,6 +33,19 @@
       "type": "local",
       "command": ["npx", "-y", "@modelcontextprotocol/server-memory"],
       "enabled": false
+    },
+    "chrome-devtools": {
+      "enabled": false,
+      "type": "local",
+      "command": ["npx", "-y", "chrome-devtools-mcp@latest"]
+    },
+    "vikunja": {
+      "enabled": false,
+      "type": "local",
+      "command": ["npx", "-y", "@democratize-technology/vikunja-mcp"],
+      "environment": {
+        "VIKUNJA_URL": "http://tasks.lab/api/v1"
+      }
     }
   },
   "plugin": [

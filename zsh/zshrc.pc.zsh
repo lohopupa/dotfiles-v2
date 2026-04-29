@@ -6,6 +6,7 @@ export EDITOR=nvim
 ZSH_THEME=""  # Disable Oh My Zsh theme to use Pure
 export LD_LIBRARY_PATH=/usr/local/lib:$LD_LIBRARY_PATH
 export OLLAMA_HOST=lab.lab
+export BASH_MAX_OUTPUT_LENGTH=15000
 # ========================
 # Monokai Reversed Colors
 # ========================
