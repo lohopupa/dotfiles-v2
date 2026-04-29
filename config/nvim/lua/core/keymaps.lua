@@ -148,7 +148,8 @@ function M.setup()
     vim.notify(loc .. " copied!")
   end, { desc = "[L]ocation copy" })
 
-  map("n", "<leader>u", function() require("undotree").toggle() end, { desc = "[U]ndo tree" })
+  vim.cmd("packadd nvim.undotree")
+  map("n", "<leader>u", function() require("undotree").open() end, { desc = "[U]ndo tree" })
 
   -- ============ LINE MOVEMENT ============
   map("n", "<leader>j", ":m .+1<CR>==", { desc = "Move line [D]own" })
