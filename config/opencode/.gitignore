@@ -6,3 +6,4 @@ bun.lock
 .cgrep/
 opencode-notifier-state.json
 token-usage-output.txt
+.env

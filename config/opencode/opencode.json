@@ -13,9 +13,7 @@
     "yougile": {
       "command": ["npx", "-y", "@nebelov/yougile-mcp"],
       "enabled": false,
-      "environment": {
-        "YOUGILE_API_KEY": "1ytB9yd7to6YJhATkNP6c7TStq3GVYIoGh+Vu6qED-fdC96zMEhIx8tda3+gS3Fq"
-      },
+      "environment": {}
       "type": "local"
     },
     "telegram": {
