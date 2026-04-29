@@ -18,7 +18,7 @@ http://tasks.lab/api/v1
 All authenticated endpoints require a JWT bearer token via the `Authorization` header:
 
 ```bash
-export VIJUNJA_TOKEN=<your-jwt-token>
+export TASKS_TOKEN=<your-jwt-token>
 export BASE_URL="http://tasks.lab/api/v1"
 ```
 
