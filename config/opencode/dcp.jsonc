@@ -1,6 +1,6 @@
 {
   "compress": {
-    "minContextLimit": 100000,
-    "maxContextLimit": 150000
+    "minContextLimit": 80000,
+    "maxContextLimit": 100000
   }
 }

@@ -1,0 +1,11 @@
+#!/bin/bash
+
+export ANTHROPIC_BASE_URL="http://lab.lab:1234"
+export ANTHROPIC_MODEL="qwen3.6"
+export ANTHROPIC_AUTH_TOKEN="llmsarestupidasfuck"
+
+# Thinking mode: temperature=0.6, top_p=0.95, top_k=20, min_p=0.0, repetition_penalty=1.0
+claude-thinking() {
+    export ANTHROPIC_BASE_URL="http://lab.lab:1234/v1/messages?temperature=0.6&top_p=0.95&top_k=20&min_p=0.0&repetition_penalty=1.0"
+    claude --model qwen3.6 @*
+}

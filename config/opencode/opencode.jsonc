@@ -50,13 +50,13 @@
     "@josxa/opencode-pty",
     "@mohak34/opencode-notifier@latest",
     "@tuanhung303/opencode-acp@latest",
-    "@tarquinen/opencode-dcp@latest",
-    [
-      "opencode-tool-search",
-      {
-        "alwaysLoad": ["read", "write", "edit", "bash", "glob", "grep"]
-      }
-    ]
+    "@tarquinen/opencode-dcp@latest"
+    // [
+    //   "opencode-tool-search",
+    //   {
+    //     "alwaysLoad": ["read", "write", "edit", "bash", "glob", "grep"]
+    //   }
+    // ]
   ],
   "provider": {
     "lab": {
@@ -69,6 +69,11 @@
       "models": {
         "qwen3.6-35b": {
           "name": "Dumbass",
+          "limit": {
+            "context": 200000,
+            "output": 100000,
+            "input": 100000
+          },
           "attachment": true,
           "variants": {
             "thinking": {
@@ -104,10 +109,10 @@
     "yougile_yougile_list_*": "allow",
     "yougile_yougile_get_*": "allow"
   },
-  "snapshot": false,
+  "snapshot": true,
   "compaction": {
-    "auto": true,
-    "prune": true
+    "auto": false,
+    "prune": false
   },
   "theme": "monokai-reversed",
   "agent": {

@@ -1,0 +1,46 @@
+{
+  "mcpServers": {
+    "yougile": {
+      "command": "npx",
+      "args": ["-y", "@nebelov/yougile-mcp"],
+      "disabled": true,
+      "autoApprove": []
+    },
+    "telegram": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-remote"],
+      "env": {
+        "REMOTE_MCP_URL": "http://10.11.11.100:3696/sse"
+      },
+      "disabled": true,
+      "autoApprove": []
+    },
+    "cgrep": {
+      "command": "cgrep",
+      "args": ["mcp", "serve", "--format", "json2"],
+      "disabled": true,
+      "autoApprove": []
+    },
+    "memory": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "disabled": true,
+      "autoApprove": []
+    },
+    "chrome-devtools": {
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"],
+      "disabled": true,
+      "autoApprove": []
+    },
+    "vikunja": {
+      "command": "npx",
+      "args": ["-y", "@democratize-technology/vikunja-mcp"],
+      "env": {
+        "VIKUNJA_URL": "http://tasks.lab/api/v1"
+      },
+      "disabled": true,
+      "autoApprove": []
+    }
+  }
+}
