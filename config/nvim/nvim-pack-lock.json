@@ -105,6 +105,10 @@
       "rev": "23e7e9f883d01289ebd90e98025acc860ea26366",
       "src": "https://github.com/danymat/neogen.git"
     },
+    "neogit": {
+      "rev": "88000e7e60177558d1b428a0d561c92e5d81341e",
+      "src": "https://github.com/neogitorg/neogit"
+    },
     "nvim-autopairs": {
       "rev": "59bce2eef357189c3305e25bc6dd2d138c1683f5",
       "src": "https://github.com/windwp/nvim-autopairs.git"

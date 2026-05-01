@@ -6,6 +6,7 @@ vim.pack.add({
     { src = "https://github.com/sindrets/diffview.nvim" },
     { src = "https://github.com/tronikelis/conflict-marker.nvim" },
     { src = "https://github.com/refractalize/oil-git-status.nvim" },
+    { src = "https://github.com/neogitorg/neogit" },
 })
 
 require("gitsigns").setup()
