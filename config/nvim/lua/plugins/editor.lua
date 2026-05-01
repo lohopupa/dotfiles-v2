@@ -24,7 +24,13 @@ require("mini.align").setup({
         start_with_preview = "<leader>A",
     },
 })
-require("mini.ai").setup({ n_lines = 500 })
+require("mini.ai").setup({
+    n_lines = 500,
+    mappings = {
+        around_next = 'aa',
+        inside_next = 'ii',
+    }
+})
 require("mini.surround").setup()
 local statusline = require("mini.statusline")
 statusline.setup({ use_icons = vim.g.have_nerd_font })
