@@ -7,6 +7,7 @@
   "modules-left": ["hyprland/workspaces", "tray", "mpris"],
   "modules-center": ["clock", "custom/recording"],
   "modules-right": [
+    "custom/g502-battery",
     "hyprland/language",
     "pulseaudio",
     "memory",
@@ -26,6 +27,12 @@
     "exec": "~/.config/waybar/scripts/recording-indicator.sh",
     "return-type": "json",
     "interval": 2,
+    "format": "{}"
+  },
+  "custom/g502-battery": {
+    "exec": "~/.config/waybar/scripts/g502-battery.sh",
+    "return-type": "json",
+    "interval": 15,
     "format": "{}"
   },
   "temperature": {

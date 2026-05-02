@@ -122,6 +122,31 @@ tooltip label {
 #custom-timetrace.inactive {
   color: #6e738d;
 }
+
+#custom-g502-battery {
+  padding: 0 10px;
+  color: #78dce8;
+}
+
+#custom-g502-battery.charging {
+  color: #78e8c6;
+}
+
+#custom-g502-battery.full {
+  color: #a9dc76;
+}
+
+#custom-g502-battery.discharging {
+  color: #fc6a67;
+}
+
+#custom-g502-battery.not_charging {
+  color: #f9c992;
+}
+
+#custom-g502-battery.offline {
+  color: #6e738d;
+}
 /* @keyframes pulse { */
 /*   0%, */
 /*   100% { */
