@@ -1,0 +1,61 @@
+#!/bin/bash
+
+LOG="/tmp/ocr-$(date +%s).log"
+TEMP_IMG="/tmp/ocr-screenshot-$(date +%s).png"
+TEMP_TXT="/tmp/ocr-result-$(date +%s)"
+
+log() {
+    local msg="[$(date '+%H:%M:%S')] $1"
+    echo "$msg" >> "$LOG"
+    echo "$msg"
+}
+
+log "Starting OCR"
+
+GEOMETRY=$(slurp)
+
+if [ $? -ne 0 ] || [ -z "$GEOMETRY" ]; then
+    log "No selection made, exiting"
+    rm -f "$LOG"
+    exit 1
+fi
+
+log "Taking screenshot: $GEOMETRY"
+grim -g "$GEOMETRY" "$TEMP_IMG"
+if [ $? -ne 0 ]; then
+    log "grim failed"
+    rm -f "$TEMP_IMG" "$LOG"
+    exit 1
+fi
+
+log "Running tesseract"
+tesseract "$TEMP_IMG" "$TEMP_TXT" 2>>"$LOG"
+if [ $? -ne 0 ]; then
+    log "tesseract failed"
+    rm -f "$TEMP_IMG" "$TEMP_TXT.txt" "$LOG"
+    exit 1
+fi
+
+if [ ! -f "$TEMP_TXT.txt" ]; then
+    log "tesseract did not create output file"
+    rm -f "$TEMP_IMG" "$LOG"
+    exit 1
+fi
+
+TEXT=$(cat "$TEMP_TXT.txt" 2>/dev/null)
+log "Raw tesseract output: $(echo "$TEXT" | head -c 200)"
+
+rm -f "$TEMP_IMG" "$TEMP_TXT.conf"
+
+CHARS=$(echo -n "$TEXT" | wc -c)
+if [ "$CHARS" -eq 0 ]; then
+    log "No text detected"
+    notify-send "OCR" "No text detected"
+    rm -f "$TEMP_TXT.txt" "$LOG"
+    exit 1
+fi
+
+log "Opening nvim in floating kitty"
+kitty --class ocr-nvim -o title="ocr-nvim" nvim "$TEMP_TXT.txt" &
+
+log "Done - log at $LOG"
