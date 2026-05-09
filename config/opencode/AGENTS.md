@@ -123,3 +123,11 @@ Answer direct questions directly when possible. Example: `npm test`, not `The co
 
 For review, debugging, or analysis outputs, use: findings with references, conclusion, approach. Mention caveats and unverified risks.
 
+## Additional info
+
+Home folder is always `/home/lohopupa/`
+
+
+## REASONING REQUIREMENTS
+
+DO NOT OUTPUT REASONING BLOCKS IF YOU ARE USING TOOL CALL

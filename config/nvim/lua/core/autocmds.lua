@@ -39,30 +39,30 @@ function M.setup()
     end,
   })
 
-  -- ============ MODE CHANGE (keyboard layout) ============
-  vim.api.nvim_create_autocmd("ModeChanged", {
-    desc = "Switch keyboard layout on mode change",
-    group = vim.api.nvim_create_augroup("mode-layout", { clear = true }),
-    pattern = { "*:*" },
-    callback = function()
-      local mode = vim.api.nvim_get_mode().mode
-
-      if mode == "i" then
-        if insert_layout ~= ENGLISH_LAYOUT then
-          switch_layout(insert_layout)
-        end
-      else
-        local current = get_current_layout()
-        if mode == "n" or mode == "v" then
-          insert_layout = current
-        end
-        if current ~= ENGLISH_LAYOUT then
-          switch_layout(ENGLISH_LAYOUT)
-        end
-      end
-    end,
-  })
-
+  -- -- ============ MODE CHANGE (keyboard layout) ============
+  -- vim.api.nvim_create_autocmd("ModeChanged", {
+  --   desc = "Switch keyboard layout on mode change",
+  --   group = vim.api.nvim_create_augroup("mode-layout", { clear = true }),
+  --   pattern = { "*:*" },
+  --   callback = function()
+  --     local mode = vim.api.nvim_get_mode().mode
+  --
+  --     if mode == "i" then
+  --       if insert_layout ~= ENGLISH_LAYOUT then
+  --         switch_layout(insert_layout)
+  --       end
+  --     else
+  --       local current = get_current_layout()
+  --       if mode == "n" or mode == "v" then
+  --         insert_layout = current
+  --       end
+  --       if current ~= ENGLISH_LAYOUT then
+  --         switch_layout(ENGLISH_LAYOUT)
+  --       end
+  --     end
+  --   end,
+  -- })
+  --
   -- ============ FOLD LEVEL FOR KULALA ============
   vim.api.nvim_create_autocmd("FileType", {
     pattern = "kulala",

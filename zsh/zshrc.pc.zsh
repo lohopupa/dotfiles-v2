@@ -130,6 +130,9 @@ for script in ~/dotfiles/zsh/scripts/*.sh; do
   source "$script"
 done
 
+for script in ~/dotfiles/zsh/shared/; do
+  source "$script"
+done
 
 # ========================
 # Ubuntu lab
@@ -461,5 +464,4 @@ export PATH="$HOME/dotfiles/bin/:$PATH"
 # source <(timetrace completoin zsh)
 source <(fzf --zsh)
 
-export OPENCODE_ENABLE_EXA=1
 

@@ -10,6 +10,11 @@
     "codesearch": true
   },
   "mcp": {
+    "gitlab": {
+      "command": ["glab", "mcp", "serve"],
+      "enabled": false,
+      "type": "local"
+    },
     "yougile": {
       "command": ["npx", "-y", "@nebelov/yougile-mcp"],
       "enabled": false,
@@ -69,11 +74,6 @@
       "models": {
         "qwen3.6-35b": {
           "name": "Dumbass",
-          "limit": {
-            "context": 200000,
-            "output": 100000,
-            "input": 100000
-          },
           "attachment": true,
           "variants": {
             "thinking": {
@@ -84,7 +84,9 @@
               "top_k": 20,
               "min_p": 0.0,
               "presence_penalty": 0.0,
-              "repetition_penalty": 1.0
+              "repetition_penalty": 1.0,
+              "cache_prompt": true,
+              "return_progress": true
             },
             "instant": {
               "chat_template_kwargs": { "enable_thinking": false },
@@ -93,9 +95,25 @@
               "top_k": 20,
               "min_p": 0.0,
               "presence_penalty": 1.5,
-              "repetition_penalty": 1.0
+              "repetition_penalty": 1.0,
+              "cache_prompt": true,
+              "return_progress": true
             }
           }
+        }
+      }
+    },
+    "lab-proxy": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Lab",
+      "options": {
+        "baseURL": "http://localhost:8080/v1",
+        "apiKey": "lm-studio"
+      },
+      "models": {
+        "qwen3.6-35b": {
+          "name": "Dumbass (proxy)",
+          "attachment": true
         }
       }
     }
@@ -107,7 +125,15 @@
     "yougile_yougile_*": "ask",
 
     "yougile_yougile_list_*": "allow",
-    "yougile_yougile_get_*": "allow"
+    "yougile_yougile_get_*": "allow",
+    "external_directory": {
+      "~/docs/**": "allow"
+    },
+    "bash": {
+      "*": "allow",
+      "sudo": "ask"
+    },
+    "doom_loop": "ask"
   },
   "snapshot": true,
   "compaction": {
