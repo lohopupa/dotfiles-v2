@@ -1,5 +1,5 @@
 -- ============================================================================
--- AI Tools: Opencode + Ollama Autosuggest
+-- AI Tools: Opencode + Infill Autosuggest
 -- ============================================================================
 
 vim.pack.add({
@@ -26,6 +26,6 @@ require("opencode").setup({
 --   file_types = { "markdown", "opencode_output" },
 -- })
 --
--- Autosuggest is configured in core/autocmds.lua
+-- Autosuggest is configured in core/autosuggest.lua
 -- Keymap for tab accept (see core/keymaps.lua)
--- User command :Autosuggest (see core/autocmds.lua)
+-- User command :Infill (see core/autosuggest.lua)

@@ -427,9 +427,9 @@ function M.setup()
     { noremap = true, desc = "Visual: search selection" }
   )
 
-  -- ============ AUTOSUGGEST (ollama) ============
+  -- ============ AUTOSUGGEST (infill) ============
   map("i", "<Tab>", function()
-    local ac = require("core.autocmds")
+    local ac = require("core.autosuggest")
     if ac.current_suggestion ~= "" then
       ac.accept()
     else
@@ -440,6 +440,14 @@ function M.setup()
       )
     end
   end, { noremap = true, desc = "Accept suggestion" })
+  map({ "i", "n" }, "<C-]>", function()
+    local ac = require("core.autosuggest")
+    if ac.debug_open then
+      ac._open_debug_window()
+    else
+      ac._manual_trigger()
+    end
+  end, { noremap = true, desc = "Infill: debug / manual trigger" })
 
   -- incremental selection treesitter/lsp
   vim.keymap.set(
