@@ -228,12 +228,6 @@ require("nvim-autopairs").setup()
 
 require("nvim-highlight-colors").setup()
 
-require("kulala").setup({
-    global_keymaps = false,
-    global_keymaps_prefix = "<leader>r",
-    kulala_keymaps_prefix = "",
-})
-
 require("cord").setup({
     idle = {
         timeout = 25000,

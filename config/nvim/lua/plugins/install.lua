@@ -17,11 +17,6 @@ vim.pack.add({
     src = "https://github.com/nvim-treesitter/nvim-treesitter.git",
     branch = "main",
   },
-  {
-    src = "https://github.com/ThePrimeagen/harpoon.git",
-    branch = "harpoon2",
-    name = "harpoon",
-  },
   { src = "https://github.com/echasnovski/mini.nvim.git" },
   { src = "https://github.com/folke/trouble.nvim.git" },
   { src = "https://github.com/danymat/neogen.git" },
@@ -31,7 +26,6 @@ vim.pack.add({
   { src = "https://github.com/christoomey/vim-tmux-navigator.git" },
   { src = "https://github.com/windwp/nvim-autopairs.git" },
   { src = "https://github.com/brenoprata10/nvim-highlight-colors.git" },
-  { src = "https://github.com/mistweaverco/kulala.nvim.git" },
   { src = "https://github.com/vyfor/cord.nvim.git" },
   { src = "https://github.com/nvim-telescope/telescope.nvim.git" },
   { src = "https://github.com/nvim-tree/nvim-web-devicons.git" },
@@ -43,4 +37,6 @@ vim.pack.add({
   { src = "https://github.com/Ferouk/bearded-nvim.git" },
   { src = "https://github.com/lukas-reineke/indent-blankline.nvim.git" },
   { src = "https://github.com/nvim-lua/plenary.nvim" },
+  { src = "https://github.com/b0o/SchemaStore.nvim" },
+  { src = "https://github.com/L3MON4D3/LuaSnip" },
 })

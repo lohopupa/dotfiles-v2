@@ -34,11 +34,6 @@ function M.setup()
     map("n", "<leader>w", function()
         vim.cmd("write")
     end, { desc = "[W]rite buffer" })
-    map("n", "<leader>e", function()
-        local line = vim.fn.getline(".")
-        local output = vim.fn.systemlist(line)
-        vim.fn.append(vim.fn.line("."), output)
-    end, { desc = "[E]xecute line" })
 
     -- ============ SEARCH ============
     map(
@@ -79,7 +74,6 @@ function M.setup()
     )
 
     -- ============ LSP ============
-    map("n", "<leader>lh", vim.lsp.buf.hover, { desc = "[L]SP [H]over" })
     map("n", "<leader>la", vim.lsp.buf.code_action, { desc = "[L]SP [A]ction" })
     map("n", "<leader>lf", function()
         require("conform").format({ async = true, lsp_fallback = true })
@@ -96,24 +90,24 @@ function M.setup()
         { desc = "[D]iagnostic float" }
     )
     map("n", "<leader>dl", function()
-        require("telescope").extensions.diagnostics.diagnostics({ bufnr = 0 })
+        require("telescope.builtin").diagnostics({ bufnr = 0 })
     end, { desc = "[D]iagnostics current buffer" })
     map("n", "<leader>dL", function()
-        require("telescope").extensions.diagnostics()
+        require("telescope.builtin").diagnostics()
     end, { desc = "[D]iagnostics [L]ist workspace" })
     map("n", "<leader>de", function()
-        require("telescope").extensions.diagnostics.diagnostics({
+        require("telescope.builtin").diagnostics({
             bufnr = 0,
             severity = vim.diagnostic.severity.ERROR,
         })
     end, { desc = "[D]iagnostics [E]rrors buffer" })
     map("n", "<leader>dE", function()
-        require("telescope").extensions.diagnostics.diagnostics({
+        require("telescope.builtin").diagnostics({
             severity = vim.diagnostic.severity.ERROR,
         })
     end, { desc = "[D]iagnostics [E]rrors workspace" })
     map("n", "<leader>dw", function()
-        require("telescope").extensions.diagnostics.diagnostics({
+        require("telescope.builtin").diagnostics({
             severity = vim.diagnostic.severity.WARN,
         })
     end, { desc = "[D]iagnostics [W]arnings workspace" })
@@ -140,38 +134,7 @@ function M.setup()
     map("n", "<C-d>", "<C-d>zz", { desc = "Scroll down (centered)" })
     map("n", "<C-u>", "<C-u>zz", { desc = "Scroll up (centered)" })
 
-    -- ============ SELECTION (treesitter) ============
-    map("n", "<leader>v", function()
-        require("nvim-treesitter.incremental_selection").init_selection()
-    end, { desc = "[V]isual selection start" })
-    map("v", "<leader>v", function()
-        require("nvim-treesitter.incremental_selection").node_incremental()
-    end, { desc = "[V]isual selection expand" })
-    map("v", "<leader>V", function()
-        require("nvim-treesitter.incremental_selection").node_decremental()
-    end, { desc = "[V]isual selection shrink" })
-
-    -- ============ HARPOON ============
-    map("n", "<leader>ha", function()
-        require("harpoon"):list():add()
-    end, { desc = "[H]arpoon [A]dd bookmark" })
-    map("n", "<leader>hl", function()
-        require("harpoon").ui:toggle_quick_menu(require("harpoon").list())
-    end, { desc = "[H]arpoon [L]ist bookmarks" })
-
     -- ============ BUFFERS ============
-    map(
-        "n",
-        "<leader>bn",
-        ":BufferLineCycleNext<CR>",
-        { desc = "[B]uffer [N]ext" }
-    )
-    map(
-        "n",
-        "<leader>bp",
-        ":BufferLineCyclePrev<CR>",
-        { desc = "[B]uffer [P]rev" }
-    )
     map("n", "<leader>q", ":bd<CR>", { desc = "[B]uffer [Q]uit" })
     map("n", "<leader>p", '"_dP', { desc = "Better paste" })
     map("n", "<leader>Q", ":bd!<CR>", { desc = "[B]uffer [Q]uit (force)" })
@@ -326,45 +289,6 @@ function M.setup()
     map("v", "<leader>j", ":m '>+1<CR>gv=gv", { desc = "Move selection down" })
     map("v", "<leader>k", ":m '<-2<CR>gv=gv", { desc = "Move selection up" })
 
-    -- ============ KULALA (REST) ============
-    local kulala = require("kulala")
-    map("n", "<leader>rs", function()
-        kulala.run()
-    end, { desc = "[R]EST [S]end" })
-    map("n", "<leader>rt", function()
-        kulala.toggle_view()
-    end, { desc = "[R]EST [T]oggle view" })
-    map("n", "<leader>rp", function()
-        kulala.jump_prev()
-    end, { desc = "[R]EST [P]rev" })
-    map("n", "<leader>rn", function()
-        kulala.jump_next()
-    end, { desc = "[R]EST [N]ext" })
-    map("n", "<leader>ra", function()
-        kulala.run_all()
-    end, { desc = "[R]EST [A]ll" })
-    map("n", "<leader>rr", function()
-        kulala.replay()
-    end, { desc = "[R]EST [R]eplay" })
-    map("n", "<leader>ri", function()
-        kulala.inspect()
-    end, { desc = "[R]EST [I]nspect" })
-    map("n", "<leader>re", function()
-        kulala.set_selected_env()
-    end, { desc = "[R]EST [E]nvironment" })
-    map("n", "<leader>rc", function()
-        kulala.copy()
-    end, { desc = "[R]EST [C]opy cURL" })
-    map("n", "<leader>rg", function()
-        kulala.search()
-    end, { desc = "[R]EST [G]rep" })
-    map("n", "<leader>rq", function()
-        kulala.close()
-    end, { desc = "[R]EST [Q]uit" })
-    map("n", "<leader>rb", function()
-        kulala.scratchpad()
-    end, { desc = "[R]EST scratch[B]ad" })
-
     -- ============ FLASH ============
     map({ "n", "x", "o" }, "s", function()
         require("flash").jump()
@@ -409,46 +333,6 @@ function M.setup()
     map("n", "<leader>ng", function()
         require("neogen").generate()
     end, { desc = "Neogen: [G]enerate docstring" })
-
-    -- ============ OIL FILE EXPLORER ============
-    vim.api.nvim_create_autocmd("FileType", {
-        pattern = "oil",
-        callback = function()
-            vim.keymap.set("n", "<leader>x", function()
-                local oil = require("oil")
-                local entry = oil.get_cursor_entry()
-                if not entry then
-                    vim.notify("No file under cursor", vim.log.levels.WARN)
-                    return
-                end
-                local dir = oil.get_current_dir()
-                if not dir then
-                    vim.notify("Not in directory", vim.log.levels.WARN)
-                    return
-                end
-                local filepath = dir .. entry.name
-                vim.fn.system({ "chmod", "+x", filepath })
-                if vim.v.shell_error == 0 then
-                    vim.notify("Made executable: " .. entry.name,
-                        vim.log.levels.INFO)
-                    vim.cmd("edit")
-                else
-                    vim.notify("chmod failed", vim.log.levels.ERROR)
-                end
-            end, { buffer = true, desc = "Make executable" })
-        end,
-    })
-
-    -- ============ SEARCH CENTERING (already mapped above) ============
-    -- n, N, *, #, <C-d>, <C-u> centered above
-
-    -- ============ V SEARCH ============
-    map(
-        "v",
-        "//",
-        'y/\\V<C-R>=escape(@","/\\\\")<CR><CR>',
-        { noremap = true, desc = "Visual: search selection" }
-    )
 
     -- ============ AUTOSUGGEST (infill) ============
     map("i", "<Tab>", function()

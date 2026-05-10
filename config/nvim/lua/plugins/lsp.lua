@@ -5,18 +5,31 @@ require("mason").setup()
 
 require("mason-tool-installer").setup({
   ensure_installed = {
-    -- LSP servers (mason package names)
+    -- Твои текущие серверы...
     "gopls",
     "lua-language-server",
     "omnisharp",
     "yaml-language-server",
-    -- Formatters
+
+    -- НОВЫЕ: LSP серверы
+    "pyright", -- Python
+    "typescript-language-server", -- JS/TS/JSX/TSX
+    "bash-language-server", -- Bash
+    "clangd", -- C/C++
+    "dockerfile-language-server", -- Docker (полезное дополнение)
+
+    -- Форматтеры
     "stylua",
     "gofumpt",
     "goimports",
     "black",
     "prettier",
     "csharpier",
+    "shfmt", -- Форматтер для Bash
+    "marksman", -- Markdown
+    "sqls", -- SQL
+    "yaml-language-server",
+    "prettier", -- Форматтер для Md и Yaml "clang-format",      -- Форматтер для C/C++
   },
 })
 
@@ -37,15 +50,17 @@ vim.diagnostic.config({
   signs = vim.g.have_nerd_font and {
     text = {
       [vim.diagnostic.severity.ERROR] = "󰅚 ",
-      [vim.diagnostic.severity.WARN]  = "󰀪 ",
-      [vim.diagnostic.severity.INFO]  = "󰋽 ",
-      [vim.diagnostic.severity.HINT]  = "󰌶 ",
+      [vim.diagnostic.severity.WARN] = "󰀪 ",
+      [vim.diagnostic.severity.INFO] = "󰋽 ",
+      [vim.diagnostic.severity.HINT] = "󰌶 ",
     },
   } or {},
   virtual_text = {
-    source  = "if_many",
+    source = "if_many",
     spacing = 2,
-    format  = function(d) return d.message end,
+    format = function(d)
+      return d.message
+    end,
   },
 })
 
@@ -56,9 +71,9 @@ vim.diagnostic.config({
 vim.lsp.config("gopls", {
   settings = {
     gopls = {
-      analyses    = { unusedparams = true },
+      analyses = { unusedparams = true },
       staticcheck = true,
-      gofumpt     = true,
+      gofumpt = true,
     },
   },
 })
@@ -66,7 +81,7 @@ vim.lsp.config("gopls", {
 vim.lsp.config("lua_ls", {
   settings = {
     Lua = {
-      completion  = { callSnippet = "Replace" },
+      completion = { callSnippet = "Replace" },
       diagnostics = { globals = { "vim" } },
       format = {
         enable = true,
@@ -83,19 +98,44 @@ vim.lsp.config("omnisharp", {
     "dotnet",
     vim.fn.stdpath("data") .. "/mason/packages/omnisharp/libexec/OmniSharp.dll",
   },
-  enable_roslyn_analyzers    = true,
-  enable_import_completion   = true,
+  enable_roslyn_analyzers = true,
+  enable_import_completion = true,
   organize_imports_on_format = true,
 })
 
 vim.lsp.config("yamlls", {
   settings = {
     yaml = {
-      schemas = {
-        ["https://raw.githubusercontent.com/docker/cli/master/docs/reference/compose_file/compose.json"] = "docker-compose*.{yml,yaml}",
+      schemaStore = {
+        -- Отключаем встроенную поддержку, чтобы использовать плагин
+        enable = false,
+        avoidTypeError = true,
       },
+      -- Подключаем схемы из плагина
+      schemas = require("schemastore").yaml.schemas(),
       validate = true,
     },
   },
 })
 
+-- Markdown
+vim.lsp.config("marksman", {})
+
+-- SQL (требует установленного sqls в системе через Mason)
+vim.lsp.config("sqls", {
+  on_attach = function(client, bufnr)
+    -- Опционально: можно добавить бинд для выбора БД
+    require("sqls").on_attach(client, bufnr)
+  end,
+})
+-- Python (Pyright)
+vim.lsp.config("pyright", {})
+
+-- JS/TS/JSX/TSX (vtsls или tsserver)
+vim.lsp.config("ts_ls", {})
+
+-- C/C++
+vim.lsp.config("clangd", {})
+
+-- Bash
+vim.lsp.config("bashls", {})
