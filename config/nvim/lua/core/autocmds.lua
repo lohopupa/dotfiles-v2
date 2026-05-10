@@ -25,6 +25,7 @@ local M = {}
 function M.setup()
   local insert_layout = get_current_layout()
 
+  -- ============ LSP COMPLETION ============
   vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("my.lsp", { clear = true }),
     callback = function(args)
@@ -40,49 +41,59 @@ function M.setup()
       end
     end,
   })
+
+  -- ============ LSP KEYMAPS (buffer-local) ============
+  local km = require("core.keymaps")
+
+  vim.api.nvim_create_autocmd("LspAttach", {
+    group = vim.api.nvim_create_augroup("my-lsp-keymaps", { clear = true }),
+    callback = function(event)
+
+      local client = vim.lsp.get_client_by_id(event.data.client_id)
+      local function supports(client_, method, bufnr)
+        if vim.fn.has("nvim-0.11") == 1 then
+          return client_:supports_method(method, bufnr)
+        else
+          return client_.supports_method(method, { bufnr = bufnr })
+        end
+      end
+
+      if client and supports(client, vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf) then
+        local hl_group = vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
+        vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
+          buffer = event.buf,
+          group = hl_group,
+          callback = vim.lsp.buf.document_highlight,
+        })
+        vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
+          buffer = event.buf,
+          group = hl_group,
+          callback = vim.lsp.buf.clear_references,
+        })
+        vim.api.nvim_create_autocmd("LspDetach", {
+          group = vim.api.nvim_create_augroup("lsp-detach", { clear = true }),
+          callback = function(ev)
+            vim.lsp.buf.clear_references()
+            vim.api.nvim_clear_autocmds({ group = hl_group, buffer = ev.buf })
+          end,
+        })
+      end
+    end,
+  })
+
+  -- ============ FILETYPE ============
   vim.api.nvim_create_autocmd("FileType", {
     callback = function()
       pcall(vim.treesitter.start)
     end,
   })
+
   -- ============ HIGHLIGHT ON YANK ============
   vim.api.nvim_create_autocmd("TextYankPost", {
     desc = "Highlight yanked text",
     group = vim.api.nvim_create_augroup("highlight-yank", { clear = true }),
     callback = function()
       vim.hl.on_yank()
-    end,
-  })
-
-  -- -- ============ MODE CHANGE (keyboard layout) ============
-  -- vim.api.nvim_create_autocmd("ModeChanged", {
-  --   desc = "Switch keyboard layout on mode change",
-  --   group = vim.api.nvim_create_augroup("mode-layout", { clear = true }),
-  --   pattern = { "*:*" },
-  --   callback = function()
-  --     local mode = vim.api.nvim_get_mode().mode
-  --
-  --     if mode == "i" then
-  --       if insert_layout ~= ENGLISH_LAYOUT then
-  --         switch_layout(insert_layout)
-  --       end
-  --     else
-  --       local current = get_current_layout()
-  --       if mode == "n" or mode == "v" then
-  --         insert_layout = current
-  --       end
-  --       if current ~= ENGLISH_LAYOUT then
-  --         switch_layout(ENGLISH_LAYOUT)
-  --       end
-  --     end
-  --   end,
-  -- })
-  --
-  -- ============ FOLD LEVEL FOR KULALA ============
-  vim.api.nvim_create_autocmd("FileType", {
-    pattern = "kulala",
-    callback = function()
-      vim.opt.foldlevel = 99
     end,
   })
 

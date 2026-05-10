@@ -51,6 +51,7 @@
     }
   },
   "plugin": [
+    "opencode-btw",
     "@ramtinj95/opencode-tokenscope",
     "@josxa/opencode-pty",
     "@mohak34/opencode-notifier@latest",

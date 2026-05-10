@@ -24,4 +24,3 @@ require("core.autocmds").setup()
 
 -- ============ LOAD KEYMAPS ============
 require("core.keymaps").setup()
-require("core.keymaps").which_key()
