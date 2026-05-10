@@ -17,7 +17,7 @@ require("plugins.test")
 require("plugins.ui")
 
 -- ============ LOAD UTILS ============
-require("utils.case_convert")
+require("extra.case_convert")
 
 -- ============ LOAD AUTOCOMMANDS ============
 require("core.autocmds").setup()

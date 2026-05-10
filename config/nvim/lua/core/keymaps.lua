@@ -275,7 +275,7 @@ function M.setup()
     end, { desc = "Clear cursors / search highlights" })
 
     -- ============ CASE CONVERSION ============
-    local cc = require("utils.case_convert")
+    local cc = require("extra.case_convert")
     map("n", "<leader>tu", function()
         cc.convert_word(cc.to_upper)
     end, { desc = "[T]ext [U]PPER" })
@@ -453,7 +453,7 @@ function M.setup()
 
     -- ============ AUTOSUGGEST (infill) ============
     map("i", "<Tab>", function()
-        local ac = require("core.autosuggest")
+        local ac = require("extra.autosuggest")
         if ac.current_suggestion ~= "" then
             ac.accept()
         else
@@ -465,7 +465,7 @@ function M.setup()
         end
     end, { noremap = true, desc = "Accept suggestion" })
     map({ "i", "n" }, "<C-]>", function()
-        local ac = require("core.autosuggest")
+        local ac = require("extra.autosuggest")
         if ac.debug_open then
             ac._open_debug_window()
         else

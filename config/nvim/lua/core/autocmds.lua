@@ -120,6 +120,6 @@ function M.setup()
 end
 
 -- ============ AUTOSUGGEST ============
-require("core.autosuggest")
+require("extra.autosuggest")
 
 return M
