@@ -183,8 +183,7 @@ function M.setup()
     map("n", "<leader>.", ":Oil<CR>", { desc = "[.] Explorer" })
 
     -- ============ GIT ============
-    map("n", "<leader>gg", ":LazyGit<CR>", { desc = "Git [G]UI" })
-    map("n", "<C-g>g", ":LazyGit<CR>", { desc = "Git [G]UI" })
+    map("n", "<C-g>g", ":Neogit<CR>", { desc = "Git [G]UI" })
     map("n", "<C-g>r", require("gitsigns").reset_hunk, { desc = "[R]eset hunk" })
     map("n", "<C-g>n", require("gitsigns").next_hunk, { desc = "[N]ext hunk" })
     map("n", "<C-g>p", require("gitsigns").prev_hunk, { desc = "[P]rev hunk" })
@@ -703,7 +702,6 @@ end
 function M.which_key()
     local wk = require("which-key")
     wk.add({
-        { "<leader>g",   group = "Git" },
         { "<leader>s",   group = "Search" },
         { "<leader>l",   group = "LSP" },
         { "<leader>p",   group = "Better paste" },
@@ -725,7 +723,6 @@ function M.which_key()
         { "<leader>sy",  desc = "Symbols" },
         { "<leader>sY",  desc = "Workspace symbols" },
         { "<leader>sb",  desc = "Buffers" },
-        { "<leader>gg",  desc = "LazyGit" },
         { "<leader>gn",  desc = "Next hunk" },
         { "<leader>gp",  desc = "Prev hunk" },
         { "<leader>gs",  desc = "Stage hunk" },
