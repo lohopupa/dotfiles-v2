@@ -5,9 +5,9 @@ require("config").setup()
 require("plugins.install")
 
 -- ============ LOAD PLUGINS ============
+require("plugins.formatting")
 require("plugins.ai")
 require("plugins.editor")
-require("plugins.formatting")
 require("plugins.git")
 require("plugins.install")
 require("plugins.lsp")
