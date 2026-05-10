@@ -33,6 +33,9 @@ function M.setup()
   vim.opt.swapfile = true
   vim.opt.directory = vim.fn.stdpath("data") .. "/swap//"
 
+  vim.lsp.enable({ "gopls", "lua_ls", "omnisharp", "yamlls" })
+  vim.opt.complete:append("o")
+  vim.opt.completeopt = { "menuone", "noselect", "popup", "fuzzy" }
   -- Clipboard (deferred to avoid startup issues)
   vim.schedule(function()
     vim.opt.clipboard = "unnamedplus"

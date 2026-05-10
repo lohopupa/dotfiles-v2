@@ -1,12 +1,3 @@
-vim.pack.add({
-    { src = "https://github.com/akinsho/bufferline.nvim.git" },
-    { src = "https://github.com/folke/which-key.nvim.git" },
-    { src = "https://github.com/stevearc/oil.nvim.git" },
-    { src = "https://github.com/folke/todo-comments.nvim.git" },
-    { src = "https://github.com/nvim-treesitter/nvim-treesitter-context.git" },
-    { src = "https://github.com/Ferouk/bearded-nvim.git" },
-    { src = "https://github.com/lukas-reineke/indent-blankline.nvim.git" },
-})
 
 require("bufferline").setup({
     options = {

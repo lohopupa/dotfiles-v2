@@ -1,13 +1,3 @@
-vim.pack.add({
-    { src = "https://github.com/tpope/vim-dadbod.git" },
-    { src = "https://github.com/kristijanhusak/vim-dadbod-ui.git" },
-    { src = "https://github.com/christoomey/vim-tmux-navigator.git" },
-    { src = "https://github.com/windwp/nvim-autopairs.git" },
-    { src = "https://github.com/brenoprata10/nvim-highlight-colors.git" },
-    { src = "https://github.com/mistweaverco/kulala.nvim.git" },
-    { src = "https://github.com/vyfor/cord.nvim.git" },
-})
-
 
 local function get_details(opts)
     local ft = opts.filetype or ""

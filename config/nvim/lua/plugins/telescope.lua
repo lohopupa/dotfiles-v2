@@ -1,7 +1,3 @@
-vim.pack.add({
-    { src = "https://github.com/nvim-telescope/telescope.nvim.git" },
-    { src = "https://github.com/nvim-tree/nvim-web-devicons.git" },
-})
 
 require("telescope").setup({
     defaults = {

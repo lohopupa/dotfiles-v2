@@ -2,10 +2,6 @@
 -- AI Tools: Opencode + Infill Autosuggest
 -- ============================================================================
 
-vim.pack.add({
-  { src = "https://github.com/sudo-tee/opencode.nvim.git" },
-  { src = "https://github.com/folke/snacks.nvim.git" },
-})
 
 -- Opencode setup
 require("opencode").setup({
