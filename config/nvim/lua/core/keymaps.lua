@@ -93,6 +93,67 @@ function M.setup()
     require("telescope.builtin").buffers,
     { desc = "[S]earch [B]uffers" }
   )
+  map(
+    "n",
+    "<leader>ss",
+    require("telescope.builtin").builtin,
+    { desc = "[S]earch [S]elect Telescope" }
+  )
+  map(
+    "n",
+    "<leader>sh",
+    require("telescope.builtin").help_tags,
+    { desc = "[S]earch [H]elp" }
+  )
+  map(
+    "n",
+    "<leader>sk",
+    require("telescope.builtin").keymaps,
+    { desc = "[S]earch [K]eymaps" }
+  )
+  map(
+    "n",
+    "<leader>sc",
+    require("telescope.builtin").commands,
+    { desc = "[S]earch [C]ommands" }
+  )
+  map(
+    "n",
+    "<leader>sr",
+    require("telescope.builtin").resume,
+    { desc = "[S]earch [R]esume" }
+  )
+  map(
+    "n",
+    "<leader>s.",
+    require("telescope.builtin").oldfiles,
+    { desc = "[S]earch Recent Files" }
+  )
+  map(
+    "n",
+    "<leader>s/",
+    function()
+      require("telescope.builtin").live_grep({
+        grep_open_files = true,
+        prompt_title = "Live Grep in Open Files",
+      })
+    end,
+    { desc = "[S]earch [/] in Open Files" }
+  )
+  map(
+    "n",
+    "<leader>sn",
+    function()
+      require("telescope.builtin").find_files({ cwd = vim.fn.stdpath("config") })
+    end,
+    { desc = "[S]earch [N]eovim files" }
+  )
+  map(
+    "n",
+    "<leader><leader>",
+    require("telescope.builtin").buffers,
+    { desc = "[ ] Find existing buffers" }
+  )
 
   -- ============ LSP ============
 

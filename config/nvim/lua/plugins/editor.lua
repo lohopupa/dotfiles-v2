@@ -1,4 +1,5 @@
 
+require("guess-indent").setup({})
 require("multicursor-nvim").setup()
 
 require("nvim-treesitter").setup({

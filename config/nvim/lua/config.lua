@@ -8,7 +8,6 @@ M.line_length = 80
 
 function M.setup()
   vim.g.mapleader = " "
-
   -- ============ GENERAL ============
   vim.opt.number = true
   vim.opt.relativenumber = true
@@ -33,11 +32,20 @@ function M.setup()
   vim.opt.swapfile = true
   vim.opt.directory = vim.fn.stdpath("data") .. "/swap//"
   vim.opt.pumheight = 5
+  vim.opt.pumborder = "rounded"
   vim.opt.completeopt = { "menuone", "noselect", "popup" }
-  -- Clipboard (deferred to avoid startup issues)
+  vim.o.breakindent = true
+  vim.o.undofile = true
+  vim.o.signcolumn = "yes"
+  vim.o.timeoutlen = 300
+  vim.o.splitright = true
+  vim.o.splitbelow = true
+  vim.o.showmode = false
   vim.schedule(function()
     vim.opt.clipboard = "unnamedplus"
   end)
+
+  vim.loader.enable()
 end
 
 return M

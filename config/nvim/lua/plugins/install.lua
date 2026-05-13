@@ -1,4 +1,5 @@
 vim.pack.add({
+  { src = "https://github.com/NMAC427/guess-indent.nvim" },
   { src = "https://github.com/sudo-tee/opencode.nvim.git" },
   { src = "https://github.com/saghen/blink.cmp.git" },
   { src = "https://github.com/folke/lazydev.nvim.git" },
