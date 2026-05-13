@@ -2,43 +2,38 @@ local config = require("config")
 
 require("conform").setup({
   formatters_by_ft = {
-    lua        = { "stylua" },
-    go         = { "gofumpt", "goimports" },
-    python     = { "black" },
-    json       = { "prettier" },
-    jsonc      = { "prettier" },
-    yaml       = { "prettier" },
-    markdown   = { "prettier" },
+    lua = { "stylua" },
+    go = { "gofumpt", "goimports" },
+    python = { "ruff_fix", "ruff_format" },
+    json = { "prettier" },
+    jsonc = { "prettier" },
+    yaml = { "prettier" },
+    markdown = { "prettier" },
     javascript = { "prettier" },
     typescript = { "prettier" },
-    html       = { "prettier" },
-    css        = { "prettier" },
-    cs         = { "csharpier" },
+    html = { "prettier" },
+    css = { "prettier" },
+    cs = { "csharpier" },
   },
   formatters = {
     stylua = {
       prepend_args = {
-        "--indent-type", "Spaces",
-        "--indent-width", "2",
-        "--column-width", tostring(config.line_length),
+        "--indent-type",
+        "Spaces",
+        "--indent-width",
+        "2",
+        "--column-width",
+        tostring(config.line_length),
       },
     },
-    black = {
-      command = "black",
-      args = {
-        "--line-length=" .. tostring(config.line_length),
-        "--quiet",
-        "-",
+    ruff_fix = {
+      prepend_args = {
+        "--unsafe-fixes",
       },
-      stdin = true,
     },
-    ruff = {
-      command = "ruff",
-      args = {
-        "check", "--fix", "--unsafe-fixes",
-        "--stdin-filename", "$FILENAME", "-",
+    ruff_format = {
+      prepend_args = {
       },
-      stdin = true,
     },
     prettier = {
       prepend_args = {

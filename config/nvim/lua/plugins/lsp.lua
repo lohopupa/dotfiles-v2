@@ -5,31 +5,30 @@ require("mason").setup()
 
 require("mason-tool-installer").setup({
   ensure_installed = {
-    -- Твои текущие серверы...
     "gopls",
     "lua-language-server",
     "omnisharp",
     "yaml-language-server",
+    "basics-language-server",
+    "basedpyright",
+    "typescript-language-server",
+    "bash-language-server",
+    "clangd",
+    "dockerfile-language-server",
+    "ruff",
 
-    -- НОВЫЕ: LSP серверы
-    "pyright", -- Python
-    "typescript-language-server", -- JS/TS/JSX/TSX
-    "bash-language-server", -- Bash
-    "clangd", -- C/C++
-    "dockerfile-language-server", -- Docker (полезное дополнение)
 
-    -- Форматтеры
     "stylua",
     "gofumpt",
     "goimports",
     "black",
     "prettier",
     "csharpier",
-    "shfmt", -- Форматтер для Bash
-    "marksman", -- Markdown
-    "sqls", -- SQL
+    "shfmt",
+    "marksman",
+    "sqls",
     "yaml-language-server",
-    "prettier", -- Форматтер для Md и Yaml "clang-format",      -- Форматтер для C/C++
+    "prettier",
   },
 })
 
@@ -129,8 +128,23 @@ vim.lsp.config("sqls", {
   end,
 })
 -- Python (Pyright)
-vim.lsp.config("pyright", {})
-
+vim.lsp.config("basedpyright", {
+    settings = {
+        basedpyright = {
+            disableOrganizeImports = true,
+            analysis = {
+                typeCheckingMode = "standard",
+                -- ignore = { "*" }
+            },
+        },
+    },
+})
+vim.lsp.config("ruff", {
+    on_attach = function(client)
+        client.server_capabilities.hoverProvider = false
+        client.server_capabilities.documentFormattingProvider = false
+    end,
+})
 -- JS/TS/JSX/TSX (vtsls или tsserver)
 vim.lsp.config("ts_ls", {})
 
@@ -139,3 +153,10 @@ vim.lsp.config("clangd", {})
 
 -- Bash
 vim.lsp.config("bashls", {})
+
+vim.lsp.config("basics_ls", {
+    init_options = {
+        pathCompletionEnabled = true,
+        bufferWordsEnabled = true,  -- optional
+    },
+})

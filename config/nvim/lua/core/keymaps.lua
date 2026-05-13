@@ -38,14 +38,21 @@ end
 function M.setup()
   local map = M.map
 
-  -- ── Completion ──────────────────────────────────────────────
-  map("i", "<CR>", function()
-    return vim.fn.pumvisible() == 1 and "<C-y>" or "<CR>"
-  end, { expr = true, silent = true })
+  map({ "v" }, "<Tab>", function()
+    return ">gv"
+  end, { expr = true, desc = "Move selection" })
 
-  map("i", "<C-Space>", function()
-    vim.lsp.completion.get()
-  end, { desc = "Trigger LSP completion" })
+  map({ "v" }, "<S-Tab>", function()
+    return "<gv"
+  end, { expr = true, desc = "Move selection" })
+  -- ── Completion ──────────────────────────────────────────────
+  -- map("i", "<CR>", function()
+  --   return vim.fn.pumvisible() == 1 and "<C-y>" or "<CR>"
+  -- end, { expr = true, silent = true })
+  --
+  -- map("i", "<C-Space>", function()
+  --   vim.lsp.completion.get()
+  -- end, { desc = "Trigger LSP completion" })
 
   -- ── Snippet navigation (built-in vim.snippet) ───────────────
   map({ "i", "s" }, "<Tab>", function()
@@ -106,6 +113,9 @@ function M.setup()
   )
 
   -- ============ LSP ============
+
+  map("n", "K", '<cmd>lua vim.lsp.buf.hover({border = "rounded"})<cr>', opts)
+
   map("n", "<leader>la", vim.lsp.buf.code_action, { desc = "[L]SP [A]ction" })
   map("n", "<leader>lf", function()
     require("conform").format({ async = true, lsp_fallback = true })
@@ -114,55 +124,114 @@ function M.setup()
     require("conform").format({ async = true, lsp_fallback = true })
   end, { desc = "[L]SP [F]ormat selection" })
 
-  map("n", "<leader>th", function()
-    vim.lsp.inlay_hint.enable(
-      not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf })
-    )
-  end, { desc = "Toggle [I]nlays" })
+  vim.api.nvim_create_autocmd("LspAttach", {
+    group = vim.api.nvim_create_augroup("keymaps-lsp", { clear = true }),
+    callback = function(event)
+      local lsp_map = function(keys, func, desc, mode)
+        mode = mode or "n"
+        vim.keymap.set(
+          mode,
+          keys,
+          func,
+          { buffer = event.buf, desc = "LSP: " .. desc }
+        )
+      end
 
-  map(
-    "n",
-    "<leader>grd",
-    require("telescope.builtin").lsp_definitions,
-    { desc = "[G]oto [D]efinition" }
-  )
-  map(
-    "n",
-    "<leader>grr",
-    require("telescope.builtin").lsp_references,
-    { desc = "[G]oto [R]eferences" }
-  )
-  map(
-    "n",
-    "<leader>gri",
-    require("telescope.builtin").lsp_implementations,
-    { desc =     "[G]oto [I]mplementation" }
-  )
-  map(
-    "n",
-    "<leader>grt",
-    require("telescope.builtin").lsp_type_definitions,
-    { desc = "[G]oto [T]ype Def" }
-  )
-  map("n", "<leader>grD", vim.lsp.buf.declaration, {desc = "[G]oto [D]eclaration"})
+      lsp_map(
+        "grd",
+        require("telescope.builtin").lsp_definitions,
+        "[G]oto [D]efinition"
+      )
+      lsp_map(
+        "grr",
+        require("telescope.builtin").lsp_references,
+        "[G]oto [R]eferences"
+      )
+      lsp_map(
+        "gri",
+        require("telescope.builtin").lsp_implementations,
+        "[G]oto [I]mplementation"
+      )
+      lsp_map(
+        "grt",
+        require("telescope.builtin").lsp_type_definitions,
+        "[G]oto [T]ype Def"
+      )
+      lsp_map("grD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
 
-  map("n", "<leader>grn", function()
-    return ":IncRename " .. vim.fn.expand("<cword>")
-  end, { expr = true, desc = "LSP: [R]e[n]ame" })
-  map("n", "<leader>gra", vim.lsp.buf.code_action, {desc = "[A]ction"})
+      vim.keymap.set("n", "grn", function()
+        return ":IncRename " .. vim.fn.expand("<cword>")
+      end, { expr = true, buffer = event.buf, desc = "LSP: [R]e[n]ame" })
+      lsp_map("gra", vim.lsp.buf.code_action, "[A]ction", { "n", "x" })
 
-  map(
-    "n",
-    "<leader>gO",
-    require("telescope.builtin").lsp_document_symbols,
-    { desc =     "Document [S]ymbols" }
-  )
-  map(
-    "n",
-    "<leader>gW",
-    require("telescope.builtin").lsp_dynamic_workspace_symbols,
-    { desc =     "[W]orkspace symbols" }
-  )
+      lsp_map(
+        "gO",
+        require("telescope.builtin").lsp_document_symbols,
+        "Document [S]ymbols"
+      )
+      lsp_map(
+        "gW",
+        require("telescope.builtin").lsp_dynamic_workspace_symbols,
+        "[W]orkspace symbols"
+      )
+
+      local client = vim.lsp.get_client_by_id(event.data.client_id)
+      local function supports(client_, method, bufnr)
+        if vim.fn.has("nvim-0.11") == 1 then
+          return client_:supports_method(method, bufnr)
+        else
+          return client_.supports_method(method, { bufnr = bufnr })
+        end
+      end
+
+      if
+        client
+        and supports(
+          client,
+          vim.lsp.protocol.Methods.textDocument_documentHighlight,
+          event.buf
+        )
+      then
+        local hl_group =
+          vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
+        vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
+          buffer = event.buf,
+          group = hl_group,
+          callback = vim.lsp.buf.document_highlight,
+        })
+        vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
+          buffer = event.buf,
+          group = hl_group,
+          callback = vim.lsp.buf.clear_references,
+        })
+        vim.api.nvim_create_autocmd("LspDetach", {
+          group = vim.api.nvim_create_augroup("lsp-detach", { clear = true }),
+          callback = function(ev)
+            vim.lsp.buf.clear_references()
+            vim.api.nvim_clear_autocmds({
+              group = hl_group,
+              buffer = ev.buf,
+            })
+          end,
+        })
+      end
+
+      if
+        client
+        and supports(
+          client,
+          vim.lsp.protocol.Methods.textDocument_inlayHint,
+          event.buf
+        )
+      then
+        lsp_map("<leader>th", function()
+          vim.lsp.inlay_hint.enable(
+            not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf })
+          )
+        end, "Toggle [I]nlays")
+      end
+    end,
+  })
   -- ============ DIAGNOSTICS ============
   map(
     "n",
@@ -446,20 +515,15 @@ function M.setup()
     desc = "Select parent treesitter node or outer incremental lsp selections",
   })
 
-  map(
-    { "n", "x", "o" },
-    "<A-i>",
-    function()
-      if vim.treesitter.get_parser(nil, nil, { error = false }) then
-        require("vim.treesitter._select").select_child(vim.v.count1)
-      else
-        vim.lsp.buf.selection_range(-vim.v.count1)
-      end
-    end,
-    {
-      desc = "Select child treesitter node or inner incremental lsp selections",
-    }
-  )
+  map({ "n", "x", "o" }, "<A-i>", function()
+    if vim.treesitter.get_parser(nil, nil, { error = false }) then
+      require("vim.treesitter._select").select_child(vim.v.count1)
+    else
+      vim.lsp.buf.selection_range(-vim.v.count1)
+    end
+  end, {
+    desc = "Select child treesitter node or inner incremental lsp selections",
+  })
 
   -- ============ OPENCODE ============
   local oc = require("opencode.api")

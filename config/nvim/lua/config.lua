@@ -32,20 +32,22 @@ function M.setup()
   vim.opt.updatetime = 250
   vim.opt.swapfile = true
   vim.opt.directory = vim.fn.stdpath("data") .. "/swap//"
-
+  vim.opt.pumheight = 5
+  vim.opt.pumborder = "rounded"
   vim.lsp.enable({
     "gopls",
     "lua_ls",
     "omnisharp",
     "yamlls",
-    "pyright", -- Python
+    "basedpyright",
+    "ruff",
     "ts_ls", -- JS/TS (бывший tsserver)
     "clangd", -- C/C++
     "bashls", -- Bash
     "marksman", -- Markdown
     "sqls", -- SQL
+    "basics_ls",
   })
-  vim.opt.complete:append("o")
   vim.opt.completeopt = { "menuone", "noselect", "popup", "fuzzy" }
   -- Clipboard (deferred to avoid startup issues)
   vim.schedule(function()

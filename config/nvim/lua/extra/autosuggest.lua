@@ -15,7 +15,7 @@ local ns_id = vim.api.nvim_create_namespace("infill_suggest")
 local current_suggestion = ""
 local debounce_timer = nil
 local active_job = nil
-local auto_enabled = true
+local auto_enabled = false
 local pending_log = nil
 
 -- Debug window

@@ -48,7 +48,6 @@ function M.setup()
   vim.api.nvim_create_autocmd("LspAttach", {
     group = vim.api.nvim_create_augroup("my-lsp-keymaps", { clear = true }),
     callback = function(event)
-
       local client = vim.lsp.get_client_by_id(event.data.client_id)
       local function supports(client_, method, bufnr)
         if vim.fn.has("nvim-0.11") == 1 then
@@ -58,8 +57,16 @@ function M.setup()
         end
       end
 
-      if client and supports(client, vim.lsp.protocol.Methods.textDocument_documentHighlight, event.buf) then
-        local hl_group = vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
+      if
+        client
+        and supports(
+          client,
+          vim.lsp.protocol.Methods.textDocument_documentHighlight,
+          event.buf
+        )
+      then
+        local hl_group =
+          vim.api.nvim_create_augroup("lsp-highlight", { clear = false })
         vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
           buffer = event.buf,
           group = hl_group,
@@ -111,17 +118,27 @@ function M.setup()
   -- ============ AUTO VENV ACTIVATION ============
   vim.api.nvim_create_autocmd({ "VimEnter", "DirChanged" }, {
     callback = function()
-      local cwd = vim.fn.getcwd()
-      local venv = cwd .. "/.venv"
-      if vim.fn.isdirectory(venv) == 1 then
-        vim.env.VIRTUAL_ENV = venv
-        vim.env.PATH = venv .. "/bin:" .. vim.env.PATH
-        vim.g.python3_host_prog = venv .. "/bin/python"
-        vim.notify("venv: " .. venv, vim.log.levels.INFO)
+      local home = vim.fn.expand("~")
+      local stop_at = vim.fn.fnamemodify(home, ":h") -- e.g. /home, not /home/you
+      local dir = vim.fn.getcwd()
+
+      while dir ~= stop_at and dir ~= "/" do
+        local venv = dir .. "/.venv"
+        if vim.fn.isdirectory(venv) == 1 then
+          vim.env.VIRTUAL_ENV = venv
+          vim.env.PATH = venv .. "/bin:" .. vim.env.PATH
+          vim.g.python3_host_prog = venv .. "/bin/python"
+          vim.notify("venv: " .. venv, vim.log.levels.INFO)
+          return
+        end
+        local parent = vim.fn.fnamemodify(dir, ":h")
+        if parent == dir then
+          break
+        end -- safety: already at fs root
+        dir = parent
       end
     end,
   })
-
   -- ============ USER COMMANDS ============
   vim.api.nvim_create_user_command("ExecuteLine", function()
     local line = vim.fn.getline(".")

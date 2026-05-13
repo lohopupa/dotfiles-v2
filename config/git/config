@@ -62,6 +62,7 @@
   algorithm = histogram
   colorMoved = plain
   mnemonicPrefix = true
+	tool = nvimdiff
 [rerere]
     enabled = true
     autoupdate = true
@@ -78,3 +79,5 @@
     required = true
     clean = git-lfs clean -- %f
     smudge = git-lfs smudge -- %f
+[difftool]
+	prompt = true

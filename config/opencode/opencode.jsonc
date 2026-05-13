@@ -70,7 +70,8 @@
       "name": "Lab",
       "options": {
         "baseURL": "http://lab.lab:1234/v1",
-        "apiKey": "lm-studio"
+        "apiKey": "lm-studio",
+        "includeUsage": true
       },
       "models": {
         "qwen3.6-35b": {
