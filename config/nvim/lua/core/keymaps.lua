@@ -45,29 +45,11 @@ function M.setup()
   map({ "v" }, "<S-Tab>", function()
     return "<gv"
   end, { expr = true, desc = "Move selection" })
-  -- ── Completion ──────────────────────────────────────────────
-  -- map("i", "<CR>", function()
-  --   return vim.fn.pumvisible() == 1 and "<C-y>" or "<CR>"
-  -- end, { expr = true, silent = true })
-  --
-  -- map("i", "<C-Space>", function()
-  --   vim.lsp.completion.get()
-  -- end, { desc = "Trigger LSP completion" })
-
-  -- ── Snippet navigation (built-in vim.snippet) ───────────────
-  map({ "i", "s" }, "<Tab>", function()
-    if vim.snippet.active({ direction = 1 }) then
-      return "<Cmd>lua vim.snippet.jump(1)<CR>"
-    end
-    return "<Tab>"
-  end, { expr = true, desc = "Jump snippet forward" })
-
-  map({ "i", "s" }, "<S-Tab>", function()
-    if vim.snippet.active({ direction = -1 }) then
-      return "<Cmd>lua vim.snippet.jump(-1)<CR>"
-    end
-    return "<S-Tab>"
-  end, { expr = true, desc = "Jump snippet backward" })
+ -- Completion handled by blink.cmp keymap preset (default)
+  -- <C-Space> = trigger completion
+  -- <Tab> = accept completion / expand snippet
+  -- <S-Tab> = jump snippet backward
+  -- <CR> = accept completion when popup visible
 
   -- ============ BASIC ============
   map("n", "<leader>w", function()
@@ -114,7 +96,7 @@ function M.setup()
 
   -- ============ LSP ============
 
-  map("n", "K", '<cmd>lua vim.lsp.buf.hover({border = "rounded"})<cr>', opts)
+  map("n", "K", '<cmd>lua vim.lsp.buf.hover({border = "rounded"})<cr>', { desc = "Hover documentation" })
 
   map("n", "<leader>la", vim.lsp.buf.code_action, { desc = "[L]SP [A]ction" })
   map("n", "<leader>lf", function()
@@ -483,13 +465,13 @@ function M.setup()
   end, { desc = "Neogen: [G]enerate docstring" })
 
   -- ============ AUTOSUGGEST (infill) ============
-  map("i", "<Tab>", function()
+  map("i", "<C-Tab>", function()
     local ac = require("extra.autosuggest")
     if ac.current_suggestion ~= "" then
       ac.accept()
     else
       vim.api.nvim_feedkeys(
-        vim.api.nvim_replace_termcodes("<Tab>", true, false, true),
+        vim.api.nvim_replace_termcodes("<C-Tab>", true, false, true),
         "n",
         false
       )

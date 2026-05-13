@@ -1,8 +1,10 @@
 vim.pack.add({
   { src = "https://github.com/sudo-tee/opencode.nvim.git" },
+  { src = "https://github.com/saghen/blink.cmp.git" },
   { src = "https://github.com/folke/lazydev.nvim.git" },
   { src = "https://github.com/neovim/nvim-lspconfig.git" },
   { src = "https://github.com/williamboman/mason.nvim.git" },
+  { src = "https://github.com/williamboman/mason-lspconfig.nvim.git" },
   { src = "https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim.git" },
   { src = "https://github.com/j-hui/fidget.nvim.git" },
   { src = "https://github.com/stevearc/conform.nvim.git" },
