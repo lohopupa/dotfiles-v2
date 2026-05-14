@@ -42,6 +42,15 @@ def parse_requirements(path: Path) -> list[tuple[str, str | None, int]]:
 
 def main():
     req_path = Path("requirements.txt")
+    if len(sys.argv) == 2:
+        req_path = Path(sys.argv[1])
+    elif len(sys.argv) > 2:
+        print(f"Usage: {sys.argv[0]} [requirements_file]")
+        sys.exit(1)
+    else:
+        print(f"Usage: {sys.argv[0]} [requirements_file]")
+        sys.exit(1)
+
     if not req_path.exists():
         print(f"Error: {req_path} not found")
         sys.exit(1)
