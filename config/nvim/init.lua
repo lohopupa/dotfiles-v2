@@ -16,9 +16,6 @@ require("plugins.telescope")
 require("plugins.test")
 require("plugins.ui")
 
--- ============ LOAD UTILS ============
-require("extra.case_convert")
-
 -- ============ LOAD AUTOCOMMANDS ============
 require("core.autocmds").setup()
 

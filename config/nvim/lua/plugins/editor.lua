@@ -1,4 +1,10 @@
 
+require("textcase").setup({
+  default_keymaps = {
+    enabled = false,
+  },
+})
+
 require("guess-indent").setup({})
 require("multicursor-nvim").setup()
 

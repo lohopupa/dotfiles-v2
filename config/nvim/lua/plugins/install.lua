@@ -43,5 +43,6 @@ vim.pack.add({
   { src = "https://github.com/b0o/SchemaStore.nvim" },
   { src = "https://github.com/L3MON4D3/LuaSnip" },
   { src = "https://github.com/wakatime/vim-wakatime" },
+  { src = "https://github.com/johmsalas/text-case.nvim" },
 
 })
