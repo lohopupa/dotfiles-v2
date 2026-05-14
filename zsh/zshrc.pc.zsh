@@ -465,3 +465,6 @@ export PATH="$HOME/dotfiles/bin/:$PATH"
 source <(fzf --zsh)
 
 
+
+# opencode
+export PATH=/home/lohopupa/.opencode/bin:$PATH
