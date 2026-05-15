@@ -82,16 +82,16 @@ local servers = {
       },
     },
   },
-  omnisharp = {
-    cmd = {
-      "dotnet",
-      vim.fn.stdpath("data")
-        .. "/mason/packages/omnisharp/libexec/OmniSharp.dll",
-    },
-    enable_roslyn_analyzers = true,
-    enable_import_completion = true,
-    organize_imports_on_format = true,
-  },
+  -- omnisharp = {
+  --   cmd = {
+  --     "dotnet",
+  --     vim.fn.stdpath("data")
+  --       .. "/mason/packages/omnisharp/libexec/OmniSharp.dll",
+  --   },
+  --   enable_roslyn_analyzers = true,
+  --   enable_import_completion = true,
+  --   organize_imports_on_format = true,
+  -- },
   yamlls = {
     settings = {
       yaml = {
