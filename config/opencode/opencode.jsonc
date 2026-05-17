@@ -56,7 +56,7 @@
     "@josxa/opencode-pty",
     "@mohak34/opencode-notifier@latest",
     "@tuanhung303/opencode-acp@latest",
-    "@tarquinen/opencode-dcp@latest"
+    "@tarquinen/opencode-dcp@latest",
     // [
     //   "opencode-tool-search",
     //   {
@@ -133,7 +133,15 @@
     },
     "bash": {
       "*": "allow",
-      "sudo": "ask"
+      "sudo *": "ask",
+      "*sudo*": "ask",
+      "*$(sudo*": "ask",
+      "*`sudo*`*": "ask",
+      "ssh *": "ask",
+      "*ssh*": "ask",
+      "*$(ssh*": "ask",
+      "*`ssh*`*": "ask",
+      "rm *": "ask"
     },
     "doom_loop": "ask"
   },
