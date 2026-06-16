@@ -123,6 +123,23 @@ tooltip label {
   color: #6e738d;
 }
 
+#battery {
+  padding: 0 10px;
+  color: #78dce8;
+}
+
+#battery.charging {
+  color: #78e8c6;
+}
+
+#battery.warning {
+  color: #f9c992;
+}
+
+#battery.critical {
+  color: #fc6a67;
+}
+
 #custom-g502-battery {
   padding: 0 10px;
   color: #78dce8;

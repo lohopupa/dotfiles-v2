@@ -1,5 +1,5 @@
 {
-  "output": "DP-2",
+  "output": "eDP-1",
   "layer": "top",
   "position": "top",
   "height": 30,
@@ -15,7 +15,8 @@
     "temperature",
     "custom/gpu",
     "custom/gpu-temp",
-    "disk"
+    "disk",
+    "battery"
   ],
   "custom/timetrace": {
     "format": "⏱ {text}",
@@ -124,5 +125,18 @@
     "format": "{}°C",
     "interval": 5,
     "tooltip": false
+  },
+  "battery": {
+    "bat": "BAT0",
+    "format": "{icon} {capacity}%",
+    "format-charging": " {capacity}%",
+    "format-plugged": " {capacity}%",
+    "format-full": " {capacity}%",
+    "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+    "states": {
+      "warning": 20,
+      "critical": 10
+    },
+    "tooltip-format": "{timeTo} {power}W"
   }
 }

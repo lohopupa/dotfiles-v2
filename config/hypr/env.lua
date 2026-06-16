@@ -16,6 +16,6 @@ ocr_cmd = "ocr"
 screenshot = "scr"
 web_browser = "google-chrome-stable"
 
-primary = "DP-2"
+primary = "eDP-1"
 secondary = "DP-1"
 vertical = "HDMI-A-2"

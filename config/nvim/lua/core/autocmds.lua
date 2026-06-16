@@ -23,7 +23,7 @@ end
 local M = {}
 
 function M.setup()
-  local insert_layout = get_current_layout()
+  -- local insert_layout = get_current_layout()
 
   -- ============ LSP COMPLETION ============
   vim.api.nvim_create_autocmd("LspAttach", {

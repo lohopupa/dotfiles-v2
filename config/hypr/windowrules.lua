@@ -16,7 +16,7 @@ hl.window_rule({
     fullscreen = false,
     pin = false,
   },
-  no_focus = true,
+  no_focus = false,
 })
 
 hl.window_rule({
@@ -91,30 +91,30 @@ hl.window_rule({
   float = true,
 })
 
-hl.window_rule({
-  name = "spotify",
-  match = {
-    class = "Spotify",
-  },
-  workspace = "11 silent",
-})
+-- hl.window_rule({
+--   name = "spotify",
+--   match = {
+--     class = "Spotify",
+--   },
+--   workspace = "11 silent",
+-- })
 
-hl.window_rule({
-  name = "telegram",
-  match = {
-    class = "org.telegram.desktop",
-  },
-  workspace = "11 silent",
-})
+-- hl.window_rule({
+--   name = "telegram",
+--   match = {
+--     class = "org.telegram.desktop",
+--   },
+--   workspace = "11 silent",
+-- })
 
-hl.window_rule({
-  name = "discord",
-  match = {
-    class = "discord",
-  },
-  workspace = "12 silent",
-})
-
+-- hl.window_rule({
+--   name = "discord",
+--   match = {
+--     class = "discord",
+--   },
+--   workspace = "12 silent",
+-- })
+--
 hl.window_rule({
   name = "walker",
   match = {

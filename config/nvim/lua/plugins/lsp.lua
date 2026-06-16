@@ -120,14 +120,11 @@ vim.list_extend(ensure_installed, {
   "gofumpt",
   "goimports",
   "prettier",
-  "csharpier",
   "typescript-language-server",
   "bash-language-server",
   "clangd",
   "marksman",
   "sqls",
-  "basics-language-server",
-  "dockerfile-language-server",
   "ruff",
 })
 
@@ -171,9 +168,6 @@ conform_config.setup({
         "--trailing-comma=none",
         "--print-width=" .. tostring(config.line_length),
       },
-    },
-    csharpier = {
-      command = "dotnet-csharpier",
     },
   },
 })
