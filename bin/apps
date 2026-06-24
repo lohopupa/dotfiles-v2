@@ -1,7 +1,0 @@
-#!/bin/bash
-
-hyprctl clients -j \
-  | jq -r '.[] | "\(.address) \(.class) – \(.title)"' \
-  | fuzzel --dmenu \
-  | awk '{print $1}' \
-  | xargs -I{} hyprctl dispatch focuswindow address:{}

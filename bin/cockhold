@@ -1,7 +1,0 @@
-#!/bin/bash
-
-export ANTHROPIC_BASE_URL="http://lab.lab:1234"
-export ANTHROPIC_MODEL="qwen3.6"
-export ANTHROPIC_AUTH_TOKEN="llmsarestupidasfuck"
-
-claude "$@"

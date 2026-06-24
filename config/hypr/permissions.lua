@@ -1,2 +1,0 @@
--- Permissions and screencopy settings
--- Note: custom_picker_binary is a hyprlang-specific setting not available in Lua API

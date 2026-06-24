@@ -1,7 +1,3 @@
-[user]
-    email = lohopupa@gmail.com
-    name = Lohopupa
-
 [alias]
     co = checkout
     bug = !~/.config/git/scripts/commit_with_counter.sh bug
@@ -45,9 +41,6 @@
 
 [init]
     defaultBranch = main
-    # templateDir = /home/lohopupa/.git-precommit
-[credential]
-    helper = store
 [push]
     autoSetupRemote = true
     default = current
@@ -63,14 +56,6 @@
 [rerere]
     enabled = true
     autoupdate = true
-[url "git@gitlab.aic:"]
-    insteadOf = "aic:"
-
-[url "git@gitlab.aic:infrastructure/"]
-    insteadOf = "infra:"
-
-[url "git@git.lab:"]
-    insteadOf = "homelab"
 [filter "lfs"]
     process = git-lfs filter-process
     required = true

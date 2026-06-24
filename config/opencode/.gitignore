@@ -1,9 +1,0 @@
-node_modules
-package.json
-package-lock.json
-bun.lock
-.gitignore
-.cgrep/
-opencode-notifier-state.json
-token-usage-output.txt
-.env
