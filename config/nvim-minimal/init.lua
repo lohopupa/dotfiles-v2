@@ -1,0 +1,8 @@
+require("config").setup()
+require("plugins.install")
+require("plugins.editor")
+require("plugins.lsp")
+require("plugins.telescope")
+require("plugins.ui")
+require("core.autocmds").setup()
+require("core.keymaps").setup()
